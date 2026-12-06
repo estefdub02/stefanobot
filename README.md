@@ -3,7 +3,7 @@
 Chatbot que actúa como **Stefano Urbina Justiniano**.
 
 - Next.js 15 + Vercel AI SDK
-- Modelo gratuito de OpenRouter
+- Modelo gratuito de OpenRouter (**ERNIE 5.5 Flash**)
 - Diseño moderno y responsive
 
 ## Despliegue en Vercel (recomendado)
@@ -18,7 +18,7 @@ Chatbot que actúa como **Stefano Urbina Justiniano**.
 
    (Opcional) Puedes cambiar el modelo:
    ```
-   OPENROUTER_MODEL = google/gemma-4-31b-it:free
+   OPENROUTER_MODEL = baidu/ernie-5.5-flash-preview:free
    ```
 
 4. Haz clic en **Deploy**.
@@ -51,7 +51,8 @@ Abre [http://localhost:3000](http://localhost:3000)
 
 ## Modelos gratuitos recomendados (OpenRouter)
 
-- `google/gemma-4-31b-it:free` (por defecto)
+- `baidu/ernie-5.5-flash-preview:free` ← **por defecto**
+- `google/gemma-4-31b-it:free`
+- `nvidia/nemotron-3-ultra-550b-a55b:free`
 - `nvidia/nemotron-3.5-lightning:free`
-- `baidu/ernie-5.5-flash-preview:free`
 - `openrouter/free` (elige automáticamente uno gratis)
