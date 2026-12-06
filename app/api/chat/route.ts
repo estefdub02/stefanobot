@@ -35,7 +35,7 @@ export async function POST(req: Request) {
 
   const result = streamText({
     model: openrouter(
-      process.env.OPENROUTER_MODEL || "google/gemma-4-31b-it:free"
+      process.env.OPENROUTER_MODEL || "baidu/ernie-5.5-flash-preview:free"
     ),
     system: SYSTEM_PROMPT,
     messages,
