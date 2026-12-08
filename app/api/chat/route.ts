@@ -125,20 +125,34 @@ export async function POST(req: Request) {
 
     const system = (PROMPTS[persona] || PROMPTS.stefano) + contextoFecha;
 
-    const modelId =
-      process.env.OPENROUTER_MODEL || "google/gemma-4-31b-it:free";
+    // openrouter/free elige automáticamente un modelo gratuito disponible
+    // Alternativas: google/gemma-4-31b-it:free | nvidia/nemotron-3.5-lightning:free
+    const modelId = process.env.OPENROUTER_MODEL || "openrouter/free";
 
     const result = streamText({
       model: openrouter(modelId),
       system,
       messages,
+      maxRetries: 2,
     });
 
     return result.toDataStreamResponse({
       getErrorMessage: (error) => {
-        if (error == null) return "Error desconocido";
+        if (error == null) return "Error desconocido del proveedor";
         if (typeof error === "string") return error;
-        if (error instanceof Error) return error.message;
+        if (error instanceof Error) {
+          const msg = error.message;
+          if (msg.includes("401") || msg.toLowerCase().includes("unauthorized")) {
+            return "API key inválida o expirada. Crea una nueva en openrouter.ai/keys y actualízala en Vercel.";
+          }
+          if (msg.includes("402") || msg.toLowerCase().includes("credit")) {
+            return "Sin créditos o límite del plan gratis alcanzado (50 requests/día). Espera o recarga $10 en OpenRouter.";
+          }
+          if (msg.includes("429") || msg.toLowerCase().includes("rate")) {
+            return "Demasiadas peticiones. Espera un minuto e intenta de nuevo.";
+          }
+          return msg;
+        }
         return JSON.stringify(error);
       },
     });
