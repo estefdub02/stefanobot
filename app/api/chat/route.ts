@@ -1,18 +1,8 @@
 import { createOpenAI } from "@ai-sdk/openai";
 import { streamText } from "ai";
 
-const openrouter = createOpenAI({
-  baseURL: "https://openrouter.ai/api/v1",
-  apiKey: process.env.OPENROUTER_API_KEY,
-  headers: {
-    "HTTP-Referer": "https://stefanobot.vercel.app",
-    "X-Title": "StefanoBot",
-  },
-});
-
 function getFechaActual(): string {
   const ahora = new Date();
-  // Zona horaria Perú (UTC-5)
   const opciones: Intl.DateTimeFormatOptions = {
     timeZone: "America/Lima",
     weekday: "long",
@@ -25,8 +15,7 @@ function getFechaActual(): string {
 
 function diasHastaNavidad(): number {
   const ahora = new Date();
-  // Ajustar a zona Perú de forma aproximada
-  const navidad = new Date(ahora.getFullYear(), 11, 25); // 25 de diciembre
+  const navidad = new Date(ahora.getFullYear(), 11, 25);
   if (ahora > navidad) {
     navidad.setFullYear(ahora.getFullYear() + 1);
   }
@@ -105,23 +94,61 @@ Personalidad:
 };
 
 export async function POST(req: Request) {
-  const { messages, persona = "stefano" } = await req.json();
+  try {
+    const apiKey = process.env.OPENROUTER_API_KEY;
 
-  const fecha = getFechaActual();
-  const diasNavidad = diasHastaNavidad();
+    if (!apiKey) {
+      return new Response(
+        JSON.stringify({
+          error:
+            "Falta OPENROUTER_API_KEY. Agrégala en Vercel → Settings → Environment Variables y haz Redeploy.",
+        }),
+        { status: 500, headers: { "Content-Type": "application/json" } }
+      );
+    }
 
-  const contextoFecha = `\n\nContexto de tiempo (importante):\nHoy es ${fecha}.\nFaltan aproximadamente ${diasNavidad} días para Navidad.\nUsa esta información de forma natural si sale el tema (planes, visitas de la abuela, fiestas, etc.), sin forzarla.`;
+    const openrouter = createOpenAI({
+      baseURL: "https://openrouter.ai/api/v1",
+      apiKey,
+      headers: {
+        "HTTP-Referer": "https://stefanobot.vercel.app",
+        "X-Title": "StefanoBot",
+      },
+    });
 
-  const system =
-    (PROMPTS[persona] || PROMPTS.stefano) + contextoFecha;
+    const { messages, persona = "stefano" } = await req.json();
 
-  const result = streamText({
-    model: openrouter(
-      process.env.OPENROUTER_MODEL || "baidu/ernie-5.5-flash-preview:free"
-    ),
-    system,
-    messages,
-  });
+    const fecha = getFechaActual();
+    const diasNavidad = diasHastaNavidad();
 
-  return result.toDataStreamResponse();
+    const contextoFecha = `\n\nContexto de tiempo (importante):\nHoy es ${fecha}.\nFaltan aproximadamente ${diasNavidad} días para Navidad.\nUsa esta información de forma natural si sale el tema (planes, visitas de la abuela, fiestas, etc.), sin forzarla.`;
+
+    const system = (PROMPTS[persona] || PROMPTS.stefano) + contextoFecha;
+
+    const modelId =
+      process.env.OPENROUTER_MODEL || "google/gemma-4-31b-it:free";
+
+    const result = streamText({
+      model: openrouter(modelId),
+      system,
+      messages,
+    });
+
+    return result.toDataStreamResponse({
+      getErrorMessage: (error) => {
+        if (error == null) return "Error desconocido";
+        if (typeof error === "string") return error;
+        if (error instanceof Error) return error.message;
+        return JSON.stringify(error);
+      },
+    });
+  } catch (err) {
+    const message =
+      err instanceof Error ? err.message : "Error interno del servidor";
+    console.error("Chat API error:", err);
+    return new Response(JSON.stringify({ error: message }), {
+      status: 500,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
 }

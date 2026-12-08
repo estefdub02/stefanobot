@@ -64,12 +64,11 @@ export default function Home() {
   const switchPersona = (id: Persona) => {
     if (id === persona) return;
     setPersona(id);
-    setMessages([]); // limpia el chat al cambiar de persona
+    setMessages([]);
   };
 
   return (
     <div className="flex flex-col h-screen max-w-3xl mx-auto">
-      {/* Header */}
       <header className="px-4 py-3 border-b border-zinc-800 bg-zinc-950/80 backdrop-blur sticky top-0 z-10 space-y-3">
         <div className="flex items-center gap-3">
           <div
@@ -88,7 +87,6 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Selector de personalidades */}
         <div className="flex gap-2">
           {PERSONAS.map((p) => (
             <button
@@ -106,7 +104,6 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Messages */}
       <div className="flex-1 overflow-y-auto px-4 py-6 space-y-6">
         {messages.length === 0 && (
           <div className="flex flex-col items-center justify-center h-full text-center px-4 animate-fade-in">
@@ -123,8 +120,7 @@ export default function Home() {
         {messages.map((m) => (
           <div
             key={m.id}
-            className={`flex gap-3 animate-slide-up ${
-              m.role === "user" ? "justify-end" : "justify-start"
+            className={`flex gap-3 animate-slide-up ${\n              m.role === "user" ? "justify-end" : "justify-start"
             }`}
           >
             {m.role === "assistant" && (
@@ -136,8 +132,7 @@ export default function Home() {
             )}
 
             <div
-              className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
-                m.role === "user"
+              className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${\n                m.role === "user"
                   ? "bg-zinc-700 text-white rounded-br-md"
                   : "bg-zinc-900 border border-zinc-800 text-zinc-100 rounded-bl-md"
               }`}
@@ -167,19 +162,19 @@ export default function Home() {
         )}
 
         {error && (
-          <div className="text-center text-sm text-red-400 bg-red-950/30 border border-red-900/50 rounded-xl px-4 py-3">
-            Error: {error.message}
-            <br />
-            <span className="text-xs text-zinc-500">
-              Verifica que tengas OPENROUTER_API_KEY configurada en Vercel.
-            </span>
+          <div className="text-center text-sm text-red-400 bg-red-950/30 border border-red-900/50 rounded-xl px-4 py-3 mx-2">
+            <p className="font-medium mb-1">Error</p>
+            <p className="text-xs text-red-300/90 break-words">{error.message}</p>
+            <p className="text-[11px] text-zinc-500 mt-2">
+              Si menciona API key: revisa Vercel → Settings → Environment Variables →
+              OPENROUTER_API_KEY y haz Redeploy.
+            </p>
           </div>
         )}
 
         <div ref={messagesEndRef} />
       </div>
 
-      {/* Input */}
       <div className="px-4 pb-6 pt-2">
         <form
           onSubmit={handleSubmit}
