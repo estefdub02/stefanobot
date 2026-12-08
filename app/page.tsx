@@ -44,11 +44,18 @@ export default function Home() {
   const [persona, setPersona] = useState<Persona>("stefano");
   const current = PERSONAS.find((p) => p.id === persona)!;
 
-  const { messages, input, handleInputChange, handleSubmit, isLoading, error, setMessages } =
-    useChat({
-      api: "/api/chat",
-      body: { persona },
-    });
+  const {
+    messages,
+    input,
+    handleInputChange,
+    handleSubmit,
+    isLoading,
+    error,
+    setMessages,
+  } = useChat({
+    api: "/api/chat",
+    body: { persona },
+  });
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -120,7 +127,8 @@ export default function Home() {
         {messages.map((m) => (
           <div
             key={m.id}
-            className={`flex gap-3 animate-slide-up ${\n              m.role === "user" ? "justify-end" : "justify-start"
+            className={`flex gap-3 animate-slide-up ${
+              m.role === "user" ? "justify-end" : "justify-start"
             }`}
           >
             {m.role === "assistant" && (
@@ -132,7 +140,8 @@ export default function Home() {
             )}
 
             <div
-              className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${\n                m.role === "user"
+              className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                m.role === "user"
                   ? "bg-zinc-700 text-white rounded-br-md"
                   : "bg-zinc-900 border border-zinc-800 text-zinc-100 rounded-bl-md"
               }`}
@@ -166,8 +175,8 @@ export default function Home() {
             <p className="font-medium mb-1">Error</p>
             <p className="text-xs text-red-300/90 break-words">{error.message}</p>
             <p className="text-[11px] text-zinc-500 mt-2">
-              Si menciona API key: revisa Vercel → Settings → Environment Variables →
-              OPENROUTER_API_KEY y haz Redeploy.
+              Si menciona API key: revisa Vercel → Settings → Environment Variables
+              → OPENROUTER_API_KEY y haz Redeploy.
             </p>
           </div>
         )}
