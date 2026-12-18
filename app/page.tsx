@@ -219,7 +219,7 @@ export default function Home() {
                   }`}
                 >
                   {formatTime()}
-                  {isUser && <CheckCheck className="w-3.5 h-5 ml-0.5" />}
+                  {isUser && <CheckCheck className="w-3.5 h-3.5 ml-0.5" />}
                 </span>
               </div>
             </div>
