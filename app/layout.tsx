@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "StefanoBot",
-  description: "Chatbot que actúa como Stefano Urbina Justiniano",
+  description: "Chat familiar estilo WhatsApp",
 };
 
 export default function RootLayout({
@@ -12,8 +12,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
-      <body className="antialiased min-h-screen bg-zinc-950 text-zinc-100">
+    <html lang="es" className="h-full">
+      <body className="antialiased h-full min-h-screen bg-[#0b141a] text-zinc-100 overflow-hidden">
         {children}
       </body>
     </html>

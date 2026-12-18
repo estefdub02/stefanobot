@@ -128,7 +128,7 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-col h-screen max-w-lg mx-auto bg-[#0b141a] text-zinc-100">
+    <div className="flex flex-col h-full w-full max-w-2xl mx-auto bg-[#0b141a] text-zinc-100">
       {/* Header estilo WhatsApp */}
       <header className="bg-[#1f2c34] px-3 py-2.5 flex items-center gap-3 sticky top-0 z-10 shadow-md">
         <Avatar src={avatar} name={current.name} size="md" />
