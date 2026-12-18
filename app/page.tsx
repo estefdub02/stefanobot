@@ -3,6 +3,7 @@
 import { useChat } from "ai/react";
 import { useEffect, useRef, useState } from "react";
 import { Send, Loader2, CheckCheck } from "lucide-react";
+import Link from "next/link";
 import { AVATARS } from "./avatars";
 
 type Persona = "stefano" | "solange" | "susana" | "axel" | "kiara";
@@ -140,6 +141,14 @@ export default function Home() {
             {current.status}
           </p>
         </div>
+        <Link
+          href="/navidad"
+          title="Carta de Navidad 2026"
+          className="flex items-center gap-1.5 rounded-full bg-gradient-to-r from-red-700 to-red-900 hover:from-red-600 hover:to-red-800 border border-amber-400/40 px-3 py-1.5 text-[12px] font-medium text-amber-100 shadow-md transition-all flex-shrink-0"
+        >
+          <span className="text-base leading-none">🎄</span>
+          <span className="hidden sm:inline">Navidad</span>
+        </Link>
       </header>
 
       {/* Selector de chats */}
@@ -182,6 +191,18 @@ export default function Home() {
                 {formatTime()}
               </p>
             </div>
+            <Link
+              href="/navidad"
+              className="mt-8 inline-flex items-center gap-2 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-red-950/80 to-stone-900/80 px-4 py-3 text-left shadow-lg hover:border-amber-400/50 transition-colors max-w-xs w-full"
+            >
+              <span className="text-2xl">🎄</span>
+              <div className="min-w-0">
+                <p className="text-sm font-medium text-amber-100">Carta de Navidad 2026</p>
+                <p className="text-[11px] text-amber-200/60 truncate">
+                  Para Ornella · Se abre el 25 de diciembre
+                </p>
+              </div>
+            </Link>
           </div>
         )}
 
