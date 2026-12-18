@@ -1,10 +1,16 @@
 # StefanoBot
 
-Chatbot que actúa como **Stefano Urbina Justiniano**.
+Chat familiar estilo WhatsApp con varios personajes:
+
+- **Estefi** (Stefano) — el hijo
+- **Danita** (Solange) — la hermana en España
+- **Abuela** (Susana)
+- **Axel** — perrito tranquilo en casa, loco y juguetón en el parque
+- **Kiara** — perrita consentida y más calmada, que se activa en casa de vez en cuando
 
 - Next.js 15 + Vercel AI SDK
-- Modelo gratuito de OpenRouter (**ERNIE 5.5 Flash**)
-- Diseño moderno y responsive
+- Modelos gratuitos de OpenRouter
+- Diseño moderno estilo WhatsApp
 
 ## Despliegue en Vercel (recomendado)
 
@@ -18,7 +24,7 @@ Chatbot que actúa como **Stefano Urbina Justiniano**.
 
    (Opcional) Puedes cambiar el modelo:
    ```
-   OPENROUTER_MODEL = baidu/ernie-5.5-flash-preview:free
+   OPENROUTER_MODEL = openrouter/free
    ```
 
 4. Haz clic en **Deploy**.
@@ -41,18 +47,19 @@ npm run dev
 
 Abre [http://localhost:3000](http://localhost:3000)
 
-## Personalidad del bot
+## Personajes
 
-- Sarcástico, serio y reservado
-- Callado por naturaleza
-- Más relajado con la familia
-- Se queja del calor y suda mucho
-- Un poco desordenado
+| Chat   | Descripción                                      |
+|--------|--------------------------------------------------|
+| Estefi | Sarcástico, serio, reservado, mensajes cortos    |
+| Danita | Extrovertida, en España                          |
+| Abuela | Tranquila, a veces seca, amorosa a su manera     |
+| Axel   | Perrito juguetón en el parque, más calmado en casa |
+| Kiara  | Perrita consentida, activa de vez en cuando      |
 
 ## Modelos gratuitos recomendados (OpenRouter)
 
-- `baidu/ernie-5.5-flash-preview:free` ← **por defecto**
+- `openrouter/free` ← **por defecto** (elige uno gratis disponible)
 - `google/gemma-4-31b-it:free`
-- `nvidia/nemotron-3-ultra-550b-a55b:free`
 - `nvidia/nemotron-3.5-lightning:free`
-- `openrouter/free` (elige automáticamente uno gratis)
+- `z-ai/glm-5.3:free`

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f472b6"/>
+      <stop offset="100%" style="stop-color:#db2777"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="64" fill="url(#bg2)"/>
+  <!-- fluffy ears -->
+  <ellipse cx="30" cy="48" rx="16" ry="24" fill="#F5E6C8" transform="rotate(-25 30 48)"/>
+  <ellipse cx="98" cy="48" rx="16" ry="24" fill="#F5E6C8" transform="rotate(25 98 48)"/>
+  <!-- head fluffy -->
+  <circle cx="64" cy="70" r="40" fill="#F5E6C8"/>
+  <!-- inner ear pink -->
+  <ellipse cx="30" cy="50" rx="7" ry="12" fill="#F8B4C4" transform="rotate(-25 30 50)"/>
+  <ellipse cx="98" cy="50" rx="7" ry="12" fill="#F8B4C4" transform="rotate(25 98 50)"/>
+  <!-- snout -->
+  <ellipse cx="64" cy="84" rx="16" ry="12" fill="#FFF5E6"/>
+  <!-- nose -->
+  <ellipse cx="64" cy="80" rx="6" ry="4.5" fill="#3D2B1F"/>
+  <!-- eyes gentle -->
+  <ellipse cx="50" cy="64" r="5.5" fill="#1a1a1a"/>
+  <ellipse cx="78" cy="64" r="5.5" fill="#1a1a1a"/>
+  <circle cx="52" cy="62" r="1.8" fill="white"/>
+  <circle cx="80" cy="62" r="1.8" fill="white"/>
+  <!-- soft smile -->
+  <path d="M54 90 Q64 96 74 90" stroke="#3D2B1F" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- little heart on cheek for spoiled -->
+  <path d="M88 72 C88 70 90 68 92 70 C94 68 96 70 96 72 C96 76 92 80 92 80 C92 80 88 76 88 72Z" fill="#F8B4C4" opacity="0.9"/>
+</svg>

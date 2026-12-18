@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Send, Loader2, CheckCheck } from "lucide-react";
 import { AVATARS } from "./avatars";
 
-type Persona = "stefano" | "solange" | "susana";
+type Persona = "stefano" | "solange" | "susana" | "axel" | "kiara";
 
 const PERSONAS: {
   id: Persona;
@@ -42,6 +42,24 @@ const PERSONAS: {
     description: "Tranquila",
     color: "from-amber-500 to-orange-600",
     status: "disponible",
+  },
+  {
+    id: "axel",
+    name: "Axel",
+    subtitle: "Perrito",
+    greeting: "Guau ma... ¿parque?",
+    description: "Listo para jugar",
+    color: "from-blue-500 to-indigo-600",
+    status: "alerta 🐕",
+  },
+  {
+    id: "kiara",
+    name: "Kiara",
+    subtitle: "Perrita",
+    greeting: "Hola ma... ¿me rascan?",
+    description: "Consentida",
+    color: "from-rose-400 to-pink-600",
+    status: "cómoda 💤",
   },
 ];
 
@@ -201,7 +219,7 @@ export default function Home() {
                   }`}
                 >
                   {formatTime()}
-                  {isUser && <CheckCheck className="w-3.5 h-3.5 ml-0.5" />}
+                  {isUser && <CheckCheck className="w-3.5 h-5 ml-0.5" />}
                 </span>
               </div>
             </div>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6"/>
+      <stop offset="100%" style="stop-color:#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="64" fill="url(#bg)"/>
+  <!-- ears -->
+  <ellipse cx="32" cy="42" rx="18" ry="28" fill="#8B5A2B" transform="rotate(-20 32 42)"/>
+  <ellipse cx="96" cy="42" rx="18" ry="28" fill="#8B5A2B" transform="rotate(20 96 42)"/>
+  <!-- head -->
+  <circle cx="64" cy="68" r="38" fill="#C4A574"/>
+  <!-- snout -->
+  <ellipse cx="64" cy="82" rx="18" ry="14" fill="#E8D5B7"/>
+  <!-- nose -->
+  <ellipse cx="64" cy="78" rx="7" ry="5" fill="#2D1F14"/>
+  <!-- eyes -->
+  <circle cx="50" cy="62" r="6" fill="#1a1a1a"/>
+  <circle cx="78" cy="62" r="6" fill="#1a1a1a"/>
+  <circle cx="52" cy="60" r="2" fill="white"/>
+  <circle cx="80" cy="60" r="2" fill="white"/>
+  <!-- mouth smile -->
+  <path d="M52 88 Q64 96 76 88" stroke="#2D1F14" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- tongue slightly out playful -->
+  <ellipse cx="64" cy="94" rx="5" ry="4" fill="#E07A7A"/>
+</svg>
