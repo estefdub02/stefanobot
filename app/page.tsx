@@ -2,7 +2,8 @@
 
 import { useChat } from "ai/react";
 import { useEffect, useRef, useState } from "react";
-import { Send, Bot, User, Loader2 } from "lucide-react";
+import { Send, Loader2, CheckCheck } from "lucide-react";
+import { AVATARS } from "./avatars";
 
 type Persona = "stefano" | "solange" | "susana";
 
@@ -13,36 +14,61 @@ const PERSONAS: {
   greeting: string;
   description: string;
   color: string;
+  status: string;
 }[] = [
   {
     id: "stefano",
-    name: "Stefano",
-    subtitle: "Estefi",
-    greeting: "Hola, soy Estefi",
-    description: "Puedes hablarme de lo que quieras. Estoy aquí.",
+    name: "Estefi",
+    subtitle: "Stefano",
+    greeting: "Ya ma, dime",
+    description: "En línea",
     color: "from-emerald-500 to-teal-600",
+    status: "en línea",
   },
   {
     id: "solange",
-    name: "Solange",
-    subtitle: "Danita",
-    greeting: "¡Hola! Soy Danita",
-    description: "Extrovertida y alegre. Ahora en España 🇪🇸",
+    name: "Danita",
+    subtitle: "Solange",
+    greeting: "¡Hola ma!",
+    description: "España 🇪🇸",
     color: "from-pink-500 to-rose-600",
+    status: "en España",
   },
   {
     id: "susana",
-    name: "Susana",
-    subtitle: "Abuela",
-    greeting: "Hola, soy la abuela",
-    description: "Tranquila y a mi manera.",
+    name: "Abuela",
+    subtitle: "Susana",
+    greeting: "Hola Orne",
+    description: "Tranquila",
     color: "from-amber-500 to-orange-600",
+    status: "disponible",
   },
 ];
+
+function Avatar({
+  src,
+  name,
+  size = "md",
+}: {
+  src: string;
+  name: string;
+  size?: "sm" | "md" | "lg";
+}) {
+  const sizeClass =
+    size === "sm" ? "w-8 h-8" : size === "lg" ? "w-16 h-16" : "w-10 h-10";
+  return (
+    <img
+      src={src}
+      alt={name}
+      className={`${sizeClass} rounded-full object-cover flex-shrink-0 ring-2 ring-zinc-800`}
+    />
+  );
+}
 
 export default function Home() {
   const [persona, setPersona] = useState<Persona>("stefano");
   const current = PERSONAS.find((p) => p.id === persona)!;
+  const avatar = AVATARS[persona];
 
   const {
     messages,
@@ -74,144 +100,162 @@ export default function Home() {
     setMessages([]);
   };
 
-  return (
-    <div className="flex flex-col h-screen max-w-3xl mx-auto">
-      <header className="px-4 py-3 border-b border-zinc-800 bg-zinc-950/80 backdrop-blur sticky top-0 z-10 space-y-3">
-        <div className="flex items-center gap-3">
-          <div
-            className={`w-10 h-10 rounded-full bg-gradient-to-br ${current.color} flex items-center justify-center shadow-lg`}
-          >
-            <Bot className="w-5 h-5 text-white" />
-          </div>
-          <div>
-            <h1 className="font-semibold text-lg tracking-tight">
-              {current.name}
-              <span className="text-zinc-500 font-normal text-sm ml-1.5">
-                ({current.subtitle})
-              </span>
-            </h1>
-            <p className="text-xs text-zinc-400">Familia Urbina Justiniano</p>
-          </div>
-        </div>
+  const formatTime = () => {
+    const now = new Date();
+    return now.toLocaleTimeString("es-PE", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    });
+  };
 
-        <div className="flex gap-2">
-          {PERSONAS.map((p) => (
-            <button
-              key={p.id}
-              onClick={() => switchPersona(p.id)}
-              className={`flex-1 rounded-xl px-3 py-2 text-sm font-medium transition-all ${
-                persona === p.id
-                  ? `bg-gradient-to-r ${p.color} text-white shadow-md`
-                  : "bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700"
-              }`}
-            >
-              {p.name}
-            </button>
-          ))}
+  return (
+    <div className="flex flex-col h-screen max-w-lg mx-auto bg-[#0b141a] text-zinc-100">
+      {/* Header estilo WhatsApp */}
+      <header className="bg-[#1f2c34] px-3 py-2.5 flex items-center gap-3 sticky top-0 z-10 shadow-md">
+        <Avatar src={avatar} name={current.name} size="md" />
+        <div className="flex-1 min-w-0">
+          <h1 className="font-medium text-[16px] leading-tight truncate">
+            {current.name}
+          </h1>
+          <p className="text-[12px] text-emerald-400/90 truncate">
+            {current.status}
+          </p>
         </div>
       </header>
 
-      <div className="flex-1 overflow-y-auto px-4 py-6 space-y-6">
+      {/* Selector de chats */}
+      <div className="bg-[#111b21] border-b border-zinc-800/80 px-2 py-2 flex gap-1.5 overflow-x-auto">
+        {PERSONAS.map((p) => (
+          <button
+            key={p.id}
+            onClick={() => switchPersona(p.id)}
+            className={`flex items-center gap-2 rounded-full pl-1 pr-3 py-1 text-sm transition-all flex-shrink-0 ${
+              persona === p.id
+                ? "bg-[#00a884]/20 text-[#00a884] ring-1 ring-[#00a884]/40"
+                : "bg-zinc-800/60 text-zinc-400 hover:bg-zinc-800"
+            }`}
+          >
+            <img
+              src={AVATARS[p.id]}
+              alt={p.name}
+              className="w-7 h-7 rounded-full object-cover"
+            />
+            <span className="font-medium text-[13px]">{p.name}</span>
+          </button>
+        ))}
+      </div>
+
+      {/* Área de mensajes estilo chat */}
+      <div
+        className="flex-1 overflow-y-auto px-3 py-4 space-y-1"
+        style={{
+          backgroundColor: "#0b141a",
+        }}
+      >
         {messages.length === 0 && (
-          <div className="flex flex-col items-center justify-center h-full text-center px-4 animate-fade-in">
-            <div
-              className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${current.color} flex items-center justify-center mb-6 shadow-lg`}
-            >
-              <Bot className="w-8 h-8 text-white" />
+          <div className="flex flex-col items-center justify-center h-full text-center px-6">
+            <Avatar src={avatar} name={current.name} size="lg" />
+            <h2 className="text-lg font-medium mt-4 mb-1">{current.name}</h2>
+            <p className="text-zinc-500 text-sm mb-6">{current.description}</p>
+            <div className="bg-[#1f2c34] rounded-xl px-4 py-3 max-w-xs">
+              <p className="text-sm text-zinc-300">{current.greeting}</p>
+              <p className="text-[11px] text-zinc-500 mt-1 text-right">
+                {formatTime()}
+              </p>
             </div>
-            <h2 className="text-xl font-medium mb-2">{current.greeting}</h2>
-            <p className="text-zinc-400 text-sm max-w-sm">{current.description}</p>
           </div>
         )}
 
-        {messages.map((m) => (
-          <div
-            key={m.id}
-            className={`flex gap-3 animate-slide-up ${
-              m.role === "user" ? "justify-end" : "justify-start"
-            }`}
-          >
-            {m.role === "assistant" && (
-              <div
-                className={`w-8 h-8 rounded-full bg-gradient-to-br ${current.color} flex items-center justify-center flex-shrink-0 mt-1`}
-              >
-                <Bot className="w-4 h-4 text-white" />
-              </div>
-            )}
+        {messages.map((m, i) => {
+          const isUser = m.role === "user";
+          const showAvatar =
+            !isUser && (i === 0 || messages[i - 1]?.role === "user");
 
+          return (
             <div
-              className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
-                m.role === "user"
-                  ? "bg-zinc-700 text-white rounded-br-md"
-                  : "bg-zinc-900 border border-zinc-800 text-zinc-100 rounded-bl-md"
+              key={m.id}
+              className={`flex gap-2 ${isUser ? "justify-end" : "justify-start"} ${
+                showAvatar ? "mt-3" : "mt-0.5"
               }`}
             >
-              <div className="whitespace-pre-wrap">{m.content}</div>
-            </div>
+              {!isUser && (
+                <div className="w-8 flex-shrink-0">
+                  {showAvatar ? (
+                    <Avatar src={avatar} name={current.name} size="sm" />
+                  ) : null}
+                </div>
+              )}
 
-            {m.role === "user" && (
-              <div className="w-8 h-8 rounded-full bg-zinc-800 flex items-center justify-center flex-shrink-0 mt-1">
-                <User className="w-4 h-4 text-zinc-300" />
+              <div
+                className={`relative max-w-[78%] rounded-2xl px-3 py-1.5 text-[14.5px] leading-snug shadow-sm ${
+                  isUser
+                    ? "bg-[#005c4b] text-white rounded-br-md"
+                    : "bg-[#1f2c34] text-zinc-100 rounded-bl-md"
+                }`}
+              >
+                <div className="whitespace-pre-wrap pr-14">{m.content}</div>
+                <span
+                  className={`absolute bottom-1 right-2 text-[10px] flex items-center gap-0.5 ${
+                    isUser ? "text-emerald-200/70" : "text-zinc-500"
+                  }`}
+                >
+                  {formatTime()}
+                  {isUser && <CheckCheck className="w-3.5 h-3.5 ml-0.5" />}
+                </span>
               </div>
-            )}
-          </div>
-        ))}
+            </div>
+          );
+        })}
 
         {isLoading && (
-          <div className="flex gap-3 animate-slide-up">
-            <div
-              className={`w-8 h-8 rounded-full bg-gradient-to-br ${current.color} flex items-center justify-center flex-shrink-0`}
-            >
-              <Bot className="w-4 h-4 text-white" />
-            </div>
-            <div className="bg-zinc-900 border border-zinc-800 rounded-2xl rounded-bl-md px-4 py-3">
-              <Loader2 className="w-4 h-4 animate-spin text-zinc-400" />
+          <div className="flex gap-2 justify-start mt-3">
+            <Avatar src={avatar} name={current.name} size="sm" />
+            <div className="bg-[#1f2c34] rounded-2xl rounded-bl-md px-4 py-3">
+              <div className="flex gap-1">
+                <span className="w-2 h-2 bg-zinc-500 rounded-full animate-bounce [animation-delay:0ms]" />
+                <span className="w-2 h-2 bg-zinc-500 rounded-full animate-bounce [animation-delay:150ms]" />
+                <span className="w-2 h-2 bg-zinc-500 rounded-full animate-bounce [animation-delay:300ms]" />
+              </div>
             </div>
           </div>
         )}
 
         {error && (
-          <div className="text-center text-sm text-red-400 bg-red-950/30 border border-red-900/50 rounded-xl px-4 py-3 mx-2">
+          <div className="text-center text-sm text-red-400 bg-red-950/40 border border-red-900/50 rounded-xl px-4 py-3 mx-2 mt-4">
             <p className="font-medium mb-1">Error</p>
             <p className="text-xs text-red-300/90 break-words">{error.message}</p>
-            <p className="text-[11px] text-zinc-500 mt-2">
-              Si menciona API key: revisa Vercel → Settings → Environment Variables
-              → OPENROUTER_API_KEY y haz Redeploy.
-            </p>
           </div>
         )}
 
         <div ref={messagesEndRef} />
       </div>
 
-      <div className="px-4 pb-6 pt-2">
-        <form
-          onSubmit={handleSubmit}
-          className="relative flex items-center gap-2 bg-zinc-900 border border-zinc-800 rounded-2xl px-4 py-2 focus-within:border-zinc-600 transition-colors"
-        >
-          <input
-            ref={inputRef}
-            className="flex-1 bg-transparent outline-none text-sm placeholder:text-zinc-500 py-2"
-            value={input}
-            onChange={handleInputChange}
-            placeholder={`Escribe a ${current.name}...`}
-            disabled={isLoading}
-          />
+      {/* Input estilo WhatsApp */}
+      <div className="bg-[#1f2c34] px-2 py-2">
+        <form onSubmit={handleSubmit} className="flex items-end gap-2">
+          <div className="flex-1 flex items-center bg-[#2a3942] rounded-full px-4 py-1">
+            <input
+              ref={inputRef}
+              className="flex-1 bg-transparent outline-none text-[15px] placeholder:text-zinc-500 py-2"
+              value={input}
+              onChange={handleInputChange}
+              placeholder="Mensaje"
+              disabled={isLoading}
+            />
+          </div>
           <button
             type="submit"
             disabled={isLoading || !input.trim()}
-            className={`w-9 h-9 rounded-xl bg-gradient-to-br ${current.color} hover:opacity-90 disabled:opacity-40 flex items-center justify-center transition-opacity`}
+            className="w-12 h-12 rounded-full bg-[#00a884] hover:bg-[#06cf9c] disabled:opacity-40 flex items-center justify-center transition-colors flex-shrink-0"
           >
             {isLoading ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
+              <Loader2 className="w-5 h-5 animate-spin text-white" />
             ) : (
-              <Send className="w-4 h-4" />
+              <Send className="w-5 h-5 text-white ml-0.5" />
             )}
           </button>
         </form>
-        <p className="text-center text-[11px] text-zinc-600 mt-3">
-          Powered by OpenRouter · Modelo gratuito
-        </p>
       </div>
     </div>
   );
