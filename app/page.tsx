@@ -84,6 +84,42 @@ function Avatar({
   );
 }
 
+/** Botón flotante con forma de carta / sobre */
+function CartaNavidadFab() {
+  return (
+    <Link
+      href="/navidad"
+      title="Carta de Navidad 2026"
+      className="fixed z-50 bottom-24 right-4 sm:bottom-28 sm:right-6 group"
+      aria-label="Abrir carta de Navidad"
+    >
+      <span className="absolute -inset-1 rounded-lg bg-amber-400/20 blur-md opacity-70 group-hover:opacity-100 transition-opacity" />
+      <span
+        className="relative flex flex-col items-center justify-center w-[3.25rem] h-11 sm:w-14 sm:h-12 rounded-md shadow-xl border-2 border-amber-400/80 transition-transform group-hover:scale-105 group-active:scale-95"
+        style={{
+          background:
+            "linear-gradient(155deg, #b91c1c 0%, #7f1d1d 45%, #450a0a 100%)",
+        }}
+      >
+        {/* solapa del sobre */}
+        <span
+          className="absolute inset-x-0 top-0 h-[45%]"
+          style={{
+            background: "linear-gradient(180deg, #dc2626 0%, #991b1b 100%)",
+            clipPath: "polygon(0 0, 100% 0, 50% 100%)",
+          }}
+        />
+        <span className="relative z-10 text-lg sm:text-xl leading-none drop-shadow">
+          💌
+        </span>
+        <span className="relative z-10 text-[8px] sm:text-[9px] font-medium text-amber-100/90 tracking-wide mt-0.5">
+          2026
+        </span>
+      </span>
+    </Link>
+  );
+}
+
 export default function Home() {
   const [persona, setPersona] = useState<Persona>("stefano");
   const current = PERSONAS.find((p) => p.id === persona)!;
@@ -129,7 +165,7 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-col h-full w-full max-w-2xl mx-auto bg-[#0b141a] text-zinc-100">
+    <div className="flex flex-col h-dvh w-full bg-[#0b141a] text-zinc-100">
       {/* Header estilo WhatsApp */}
       <header className="bg-[#1f2c34] px-3 py-2.5 flex items-center gap-3 sticky top-0 z-10 shadow-md">
         <Avatar src={avatar} name={current.name} size="md" />
@@ -141,14 +177,6 @@ export default function Home() {
             {current.status}
           </p>
         </div>
-        <Link
-          href="/navidad"
-          title="Carta de Navidad 2026"
-          className="flex items-center gap-1.5 rounded-full bg-gradient-to-r from-red-700 to-red-900 hover:from-red-600 hover:to-red-800 border border-amber-400/40 px-3 py-1.5 text-[12px] font-medium text-amber-100 shadow-md transition-all flex-shrink-0"
-        >
-          <span className="text-base leading-none">🎄</span>
-          <span className="hidden sm:inline">Navidad</span>
-        </Link>
       </header>
 
       {/* Selector de chats */}
@@ -174,12 +202,7 @@ export default function Home() {
       </div>
 
       {/* Área de mensajes estilo chat */}
-      <div
-        className="flex-1 overflow-y-auto px-3 py-4 space-y-1"
-        style={{
-          backgroundColor: "#0b141a",
-        }}
-      >
+      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-1 bg-[#0b141a]">
         {messages.length === 0 && (
           <div className="flex flex-col items-center justify-center h-full text-center px-6">
             <Avatar src={avatar} name={current.name} size="lg" />
@@ -191,18 +214,6 @@ export default function Home() {
                 {formatTime()}
               </p>
             </div>
-            <Link
-              href="/navidad"
-              className="mt-8 inline-flex items-center gap-2 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-red-950/80 to-stone-900/80 px-4 py-3 text-left shadow-lg hover:border-amber-400/50 transition-colors max-w-xs w-full"
-            >
-              <span className="text-2xl">🎄</span>
-              <div className="min-w-0">
-                <p className="text-sm font-medium text-amber-100">Carta de Navidad 2026</p>
-                <p className="text-[11px] text-amber-200/60 truncate">
-                  Para Ornella · Se abre el 25 de diciembre
-                </p>
-              </div>
-            </Link>
           </div>
         )}
 
@@ -227,7 +238,7 @@ export default function Home() {
               )}
 
               <div
-                className={`relative max-w-[78%] rounded-2xl px-3 py-1.5 text-[14.5px] leading-snug shadow-sm ${
+                className={`relative max-w-[85%] sm:max-w-[70%] rounded-2xl px-3 py-1.5 text-[14.5px] leading-snug shadow-sm ${
                   isUser
                     ? "bg-[#005c4b] text-white rounded-br-md"
                     : "bg-[#1f2c34] text-zinc-100 rounded-bl-md"
@@ -271,7 +282,7 @@ export default function Home() {
       </div>
 
       {/* Input estilo WhatsApp */}
-      <div className="bg-[#1f2c34] px-2 py-2">
+      <div className="bg-[#1f2c34] px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
         <form onSubmit={handleSubmit} className="flex items-end gap-2">
           <div className="flex-1 flex items-center bg-[#2a3942] rounded-full px-4 py-1">
             <input
@@ -296,6 +307,9 @@ export default function Home() {
           </button>
         </form>
       </div>
+
+      {/* Botón flotante: carta de Navidad */}
+      <CartaNavidadFab />
     </div>
   );
 }
