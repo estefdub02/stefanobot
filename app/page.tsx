@@ -6,6 +6,8 @@ import Link from "next/link";
 /** Navidad 2026 a las 00:00 hora de Lima */
 const NAVIDAD_MS = Date.UTC(2026, 11, 25, 5, 0, 0); // 00:00 Perú (UTC-5)
 
+type Phase = "sealed" | "opening" | "open";
+
 function useCountdown(targetMs: number) {
   const [now, setNow] = useState(() => Date.now());
 
@@ -95,9 +97,57 @@ function Stars() {
   );
 }
 
-function Seal({ onOpen, canOpen }: { onOpen: () => void; canOpen: boolean }) {
+function Confetti() {
+  const pieces = useMemo(() => {
+    const colors = ["#fbbf24", "#ef4444", "#22c55e", "#f472b6", "#60a5fa", "#fef3c7"];
+    return Array.from({ length: 36 }, (_, i) => ({
+      id: i,
+      left: `${8 + (i * 2.5) % 84}%`,
+      delay: `${(i % 12) * 0.05}s`,
+      duration: `${2.2 + (i % 5) * 0.35}s`,
+      color: colors[i % colors.length],
+      rotate: (i * 47) % 360,
+      width: 6 + (i % 4),
+      height: 8 + (i % 5),
+    }));
+  }, []);
+
   return (
-    <div className="relative z-10 flex flex-col items-center px-4 text-center">
+    <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
+      {pieces.map((p) => (
+        <span
+          key={p.id}
+          className="confetti-piece"
+          style={{
+            left: p.left,
+            width: p.width,
+            height: p.height,
+            backgroundColor: p.color,
+            animationDelay: p.delay,
+            animationDuration: p.duration,
+            transform: `rotate(${p.rotate}deg)`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function Seal({
+  onOpen,
+  canOpen,
+  opening,
+}: {
+  onOpen: () => void;
+  canOpen: boolean;
+  opening: boolean;
+}) {
+  return (
+    <div
+      className={`relative z-10 flex flex-col items-center px-4 text-center ${
+        opening ? "envelope-opening" : ""
+      }`}
+    >
       <div className="mb-3 flex items-center gap-2 text-amber-200/90">
         <span className="text-3xl">🎄</span>
         <span className="text-3xl">✨</span>
@@ -117,17 +167,20 @@ function Seal({ onOpen, canOpen }: { onOpen: () => void; canOpen: boolean }) {
 
       <div
         className={`relative w-72 h-44 sm:w-80 sm:h-48 rounded-xl envelope-glow transition-transform ${
-          canOpen ? "cursor-pointer hover:scale-[1.03]" : ""
+          canOpen && !opening ? "cursor-pointer hover:scale-[1.03]" : ""
         }`}
-        onClick={() => canOpen && onOpen()}
+        onClick={() => canOpen && !opening && onOpen()}
         style={{
           background:
             "linear-gradient(155deg, #9b1c1c 0%, #7f1d1d 35%, #450a0a 100%)",
           border: "2px solid #fbbf24",
+          perspective: "800px",
         }}
       >
         <div
-          className="absolute inset-x-0 top-0 h-[52%] origin-top"
+          className={`absolute inset-x-0 top-0 h-[52%] origin-top ${
+            opening ? "envelope-flap-open" : ""
+          }`}
           style={{
             background: "linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%)",
             clipPath: "polygon(0 0, 100% 0, 50% 100%)",
@@ -155,7 +208,7 @@ function Seal({ onOpen, canOpen }: { onOpen: () => void; canOpen: boolean }) {
           </span>
         </p>
       )}
-      {canOpen && (
+      {canOpen && !opening && (
         <button
           onClick={onOpen}
           className="mt-7 px-8 py-3 rounded-full bg-gradient-to-r from-amber-300 to-amber-400 text-red-950 font-semibold text-sm hover:from-amber-200 hover:to-amber-300 transition-colors shadow-lg shadow-amber-900/40"
@@ -205,7 +258,7 @@ function Countdown({
 function OpenedLetter() {
   return (
     <div className="relative z-10 w-full max-w-lg mx-auto px-4 pb-16">
-      <div className="text-center mb-6">
+      <div className="text-center mb-6 anim-fade-up" style={{ animationDelay: "0.05s" }}>
         <div className="text-4xl mb-2">🎄🎁🎄</div>
         <h1 className="text-2xl sm:text-3xl font-semibold text-amber-50">
           Feliz Navidad 2026
@@ -222,37 +275,43 @@ function OpenedLetter() {
       </div>
 
       <article
-        className="rounded-2xl p-6 sm:p-8 shadow-2xl text-stone-800 leading-relaxed relative overflow-hidden"
+        className="rounded-2xl p-6 sm:p-8 shadow-2xl text-stone-800 leading-relaxed relative overflow-hidden anim-scale-in"
         style={{
           background:
             "linear-gradient(165deg, #fffbeb 0%, #fef3c7 40%, #fde68a 100%)",
           border: "2px solid #f59e0b",
+          animationDelay: "0.25s",
         }}
       >
         <div className="absolute top-3 right-4 text-xl opacity-40">❄️</div>
         <div className="absolute top-3 left-4 text-xl opacity-40">❄️</div>
 
-        <p className="text-base sm:text-[17px] mb-4 font-medium">Ma Ornella,</p>
+        <p className="text-base sm:text-[17px] mb-4 font-medium anim-fade-up" style={{ animationDelay: "0.4s" }}>
+          Ma Ornella,
+        </p>
 
-        <p className="mb-4">
+        <p className="mb-4 anim-fade-up" style={{ animationDelay: "0.55s" }}>
           En esta Navidad 2026 quiero decirte, como tu hijo Estefano y como quien
           preparó este regalo para ti, gracias por estar, por cuidar, por el día a
           día, por Axel y Kiara, por aguantar el calor y los apuros… y por
           querernos como solo tú sabes.
         </p>
 
-        <p className="mb-4">
+        <p className="mb-4 anim-fade-up" style={{ animationDelay: "0.7s" }}>
           Aunque no todos estemos en el mismo lugar, el cariño sí llega. Desde la
           casa, desde España, desde la abuela cuando viene de visita, y desde los
           perritos que también son de la familia: todos pensamos en ti.
         </p>
 
-        <p className="mb-6">
+        <p className="mb-6 anim-fade-up" style={{ animationDelay: "0.85s" }}>
           Que esta Navidad te regale paz, buena mesa, risas y la certeza de que te
           queremos mucho. Felices fiestas, ma. ❤️
         </p>
 
-        <div className="space-y-3 text-sm sm:text-[15px] border-t border-amber-400/50 pt-4">
+        <div
+          className="space-y-3 text-sm sm:text-[15px] border-t border-amber-400/50 pt-4 anim-fade-up"
+          style={{ animationDelay: "1s" }}
+        >
           <p>
             <span className="font-semibold text-emerald-800">
               Estefano (Estefi)
@@ -287,7 +346,10 @@ function OpenedLetter() {
           </p>
         </div>
 
-        <p className="mt-6 text-center text-stone-500 text-xs">
+        <p
+          className="mt-6 text-center text-stone-500 text-xs anim-fade-up"
+          style={{ animationDelay: "1.15s" }}
+        >
           Navidad 2026 · Para Ornella Justiniano Olano
           <br />
           Con cariño de Estefano y toda la familia
@@ -295,7 +357,10 @@ function OpenedLetter() {
       </article>
 
       {/* El regalo: entrar al chat */}
-      <div className="mt-8 rounded-2xl border-2 border-amber-400/50 bg-gradient-to-br from-red-950/90 to-stone-900/90 p-5 sm:p-6 text-center shadow-2xl envelope-glow">
+      <div
+        className="mt-8 rounded-2xl border-2 border-amber-400/50 bg-gradient-to-br from-red-950/90 to-stone-900/90 p-5 sm:p-6 text-center shadow-2xl envelope-glow anim-gift-pop"
+        style={{ animationDelay: "1.35s" }}
+      >
         <p className="text-amber-100/90 text-sm mb-1">🎁 Tu regalo</p>
         <h2 className="text-lg sm:text-xl font-semibold text-amber-50 mb-2">
           Un chat con la familia
@@ -306,7 +371,7 @@ function OpenedLetter() {
         </p>
         <Link
           href="/chat"
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-amber-300 to-amber-400 px-8 py-3.5 text-red-950 font-semibold text-sm sm:text-base shadow-lg hover:from-amber-200 hover:to-amber-300 transition-colors"
+          className="inline-flex items-center justify-center gap-2 rounded-full btn-shimmer px-8 py-3.5 text-red-950 font-semibold text-sm sm:text-base shadow-lg hover:brightness-110 transition"
         >
           Entrar al chat 💬
         </Link>
@@ -317,8 +382,9 @@ function OpenedLetter() {
 
 export default function HomePage() {
   const { opened, days, hours, mins, secs } = useCountdown(NAVIDAD_MS);
-  const [revealed, setRevealed] = useState(false);
+  const [phase, setPhase] = useState<Phase>("sealed");
   const [preview, setPreview] = useState(false);
+  const [showConfetti, setShowConfetti] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -327,11 +393,33 @@ export default function HomePage() {
   }, []);
 
   const canOpen = opened || preview;
-  const showLetter = canOpen && (revealed || opened);
+
+  // Si ya es Navidad al cargar, animar apertura automática
+  useEffect(() => {
+    if (opened && phase === "sealed") {
+      setPhase("opening");
+      const t = setTimeout(() => {
+        setPhase("open");
+        setShowConfetti(true);
+      }, 1100);
+      return () => clearTimeout(t);
+    }
+  }, [opened, phase]);
+
+  const handleOpen = () => {
+    if (!canOpen || phase !== "sealed") return;
+    setPhase("opening");
+    setTimeout(() => {
+      setPhase("open");
+      setShowConfetti(true);
+    }, 1100);
+  };
 
   useEffect(() => {
-    if (opened) setRevealed(true);
-  }, [opened]);
+    if (!showConfetti) return;
+    const t = setTimeout(() => setShowConfetti(false), 3500);
+    return () => clearTimeout(t);
+  }, [showConfetti]);
 
   return (
     <div className="relative min-h-dvh w-full overflow-y-auto overflow-x-hidden">
@@ -354,16 +442,22 @@ export default function HomePage() {
         <Snow />
       </div>
 
+      {showConfetti && <Confetti />}
+
       <div className="relative z-10 flex flex-col items-center justify-center min-h-dvh py-12">
-        {showLetter ? (
+        {phase === "open" ? (
           <OpenedLetter />
         ) : (
           <>
-            <Seal onOpen={() => setRevealed(true)} canOpen={canOpen} />
-            {!opened && (
+            <Seal
+              onOpen={handleOpen}
+              canOpen={canOpen}
+              opening={phase === "opening"}
+            />
+            {!opened && phase === "sealed" && (
               <Countdown days={days} hours={hours} mins={mins} secs={secs} />
             )}
-            {preview && !opened && (
+            {preview && !opened && phase === "sealed" && (
               <p className="mt-4 text-amber-200/45 text-xs">Modo vista previa</p>
             )}
           </>
