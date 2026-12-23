@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "StefanoBot",
-  description: "Chat familiar y carta de Navidad",
+  title: "Carta de Navidad 2026 · Ornella",
+  description: "Una carta de cariño para Ornella Justiniano Olano",
 };
 
 export default function RootLayout({
@@ -13,7 +13,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className="h-full">
-      <body className="antialiased h-full min-h-dvh bg-[#0b141a] text-zinc-100 overflow-hidden">
+      <body className="antialiased min-h-dvh bg-[#0b141a] text-zinc-100">
         {children}
       </body>
     </html>
