@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-/** Carga la foto familiar desde partes en /public/regalo/ */
+/** Carga la foto familiar desde public/regalo/b64.txt */
 export function useFamiliaRetiroSrc(): string | null {
   const [src, setSrc] = useState<string | null>(null);
 
@@ -10,13 +10,9 @@ export function useFamiliaRetiroSrc(): string | null {
     let cancelled = false;
     (async () => {
       try {
-        const parts = await Promise.all(
-          [0, 1, 2, 3, 4].map((i) =>
-            fetch(`/regalo/b64_${i}.txt`).then((r) => r.text())
-          )
-        );
+        const b64 = await fetch("/regalo/b64.txt").then((r) => r.text());
         if (cancelled) return;
-        setSrc("data:image/jpeg;base64," + parts.join(""));
+        setSrc("data:image/jpeg;base64," + b64.trim());
       } catch {
         if (!cancelled) setSrc(null);
       }
