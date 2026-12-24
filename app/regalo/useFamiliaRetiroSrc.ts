@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-/** Carga la foto familiar desde public/regalo/b64_0.txt + b64_1.txt */
+const NUM_PARTS = 13;
+
+/** Carga la foto familiar desde public/regalo/b64_0.txt … b64_12.txt */
 export function useFamiliaRetiroSrc(): string | null {
   const [src, setSrc] = useState<string | null>(null);
 
@@ -10,8 +12,9 @@ export function useFamiliaRetiroSrc(): string | null {
     let cancelled = false;
     (async () => {
       try {
+        const idxs = Array.from({ length: NUM_PARTS }, (_, i) => i);
         const parts = await Promise.all(
-          [0, 1].map((i) =>
+          idxs.map((i) =>
             fetch(`/regalo/b64_${i}.txt`).then((r) => {
               if (!r.ok) throw new Error(`b64_${i} ${r.status}`);
               return r.text();
