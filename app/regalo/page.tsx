@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useEffect, useState } from "react";
 import Link from "next/link";
 import { useFamiliaRetiroSrc } from "./useFamiliaRetiroSrc";
 
@@ -38,8 +38,29 @@ function Snow() {
   );
 }
 
+function useBackHref() {
+  const [href, setHref] = useState("/?preview=1");
+  const [label, setLabel] = useState("Volver a la carta");
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const from = new URLSearchParams(window.location.search).get("from");
+    if (from === "solange") {
+      setHref("/solange?preview=1");
+      setLabel("Volver a la carta de Danita");
+    } else if (from === "susana") {
+      setHref("/susana?preview=1");
+      setLabel("Volver a la carta de la Abuela");
+    } else {
+      setHref("/?preview=1");
+      setLabel("Volver a la carta");
+    }
+  }, []);
+  return { href, label };
+}
+
 export default function RegaloPage() {
   const photoSrc = useFamiliaRetiroSrc();
+  const { href: backHref, label: backLabel } = useBackHref();
 
   return (
     <div className="relative min-h-dvh w-full overflow-y-auto overflow-x-hidden">
@@ -63,11 +84,11 @@ export default function RegaloPage() {
       <div className="relative z-10 max-w-2xl mx-auto px-4 py-10 sm:py-14">
         <div className="mb-6 anim-fade-up" style={{ animationDelay: "0.05s" }}>
           <Link
-            href="/?preview=1"
+            href={backHref}
             className="inline-flex items-center gap-2 text-amber-200/80 hover:text-amber-100 text-sm transition-colors"
           >
             <span className="text-lg">←</span>
-            Volver a la carta
+            {backLabel}
           </Link>
         </div>
 
@@ -171,14 +192,14 @@ export default function RegaloPage() {
           style={{ animationDelay: "0.9s" }}
         >
           <Link
-            href="/?preview=1"
+            href={backHref}
             className="inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-red-950 shadow-lg hover:brightness-110 transition"
             style={{
               background:
                 "linear-gradient(90deg, #fcd34d 0%, #fbbf24 50%, #f59e0b 100%)",
             }}
           >
-            ← Volver a la carta principal
+            ← {backLabel}
           </Link>
         </div>
       </div>
