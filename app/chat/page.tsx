@@ -1,7 +1,7 @@
 "use client";
 
 import { useChat } from "ai/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 import { Send, Loader2, CheckCheck, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { AVATARS } from "../avatars";
@@ -63,6 +63,40 @@ const PERSONAS: {
     status: "cómoda 💤",
   },
 ];
+
+function Snow() {
+  const flakes = useMemo(
+    () =>
+      Array.from({ length: 28 }, (_, i) => ({
+        id: i,
+        left: `${(i * 17 + 5) % 100}%`,
+        delay: `${(i * 0.37) % 8}s`,
+        duration: `${8 + (i % 7)}s`,
+        size: `${3 + (i % 5)}px`,
+        opacity: 0.25 + (i % 5) * 0.1,
+      })),
+    []
+  );
+
+  return (
+    <div className="pointer-events-none fixed inset-0 overflow-hidden z-[1]">
+      {flakes.map((f) => (
+        <span
+          key={f.id}
+          className="snowflake"
+          style={{
+            left: f.left,
+            width: f.size,
+            height: f.size,
+            opacity: f.opacity,
+            animationDelay: f.delay,
+            animationDuration: f.duration,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
 
 function Avatar({
   src,
@@ -129,8 +163,10 @@ export default function ChatPage() {
   };
 
   return (
-    <div className="flex flex-col h-dvh w-full bg-[#0b141a] text-zinc-100 overflow-hidden">
-      <header className="bg-[#1f2c34] px-3 py-2.5 flex items-center gap-3 sticky top-0 z-10 shadow-md">
+    <div className="relative flex flex-col h-dvh w-full bg-[#0b141a] text-zinc-100 overflow-hidden">
+      <Snow />
+
+      <header className="relative z-10 bg-[#1f2c34] px-3 py-2.5 flex items-center gap-3 sticky top-0 shadow-md">
         <Link
           href="/"
           className="p-1.5 -ml-1 rounded-full text-zinc-400 hover:text-zinc-100 hover:bg-zinc-700/50 transition-colors"
@@ -149,7 +185,7 @@ export default function ChatPage() {
         </div>
       </header>
 
-      <div className="bg-[#111b21] border-b border-zinc-800/80 px-2 py-2 flex gap-1.5 overflow-x-auto">
+      <div className="relative z-10 bg-[#111b21] border-b border-zinc-800/80 px-2 py-2 flex gap-1.5 overflow-x-auto">
         {PERSONAS.map((p) => (
           <button
             key={p.id}
@@ -170,7 +206,7 @@ export default function ChatPage() {
         ))}
       </div>
 
-      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-1 bg-[#0b141a]">
+      <div className="relative z-10 flex-1 overflow-y-auto px-3 py-4 space-y-1 bg-[#0b141a]">
         {messages.length === 0 && (
           <div className="flex flex-col items-center justify-center h-full text-center px-6">
             <Avatar src={avatar} name={current.name} size="lg" />
@@ -249,7 +285,7 @@ export default function ChatPage() {
         <div ref={messagesEndRef} />
       </div>
 
-      <div className="bg-[#1f2c34] px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+      <div className="relative z-10 bg-[#1f2c34] px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
         <form onSubmit={handleSubmit} className="flex items-end gap-2">
           <div className="flex-1 flex items-center bg-[#2a3942] rounded-full px-4 py-1">
             <input
