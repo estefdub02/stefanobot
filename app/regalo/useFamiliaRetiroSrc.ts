@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-const NUM_PARTS = 13;
+const NUM_PARTS = 6;
 
-/** Carga la foto familiar desde public/regalo/b64_0.txt … b64_12.txt */
+/** Carga la foto familiar desde public/regalo/b64_0.txt … b64_5.txt */
 export function useFamiliaRetiroSrc(): string | null {
   const [src, setSrc] = useState<string | null>(null);
 
