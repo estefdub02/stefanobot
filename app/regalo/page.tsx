@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
-import { FAMILIA_RETIRO_SRC } from "./familiaRetiro";
+import { useFamiliaRetiroSrc } from "./useFamiliaRetiroSrc";
 
 function Snow() {
   const flakes = useMemo(
@@ -39,9 +39,10 @@ function Snow() {
 }
 
 export default function RegaloPage() {
+  const photoSrc = useFamiliaRetiroSrc();
+
   return (
     <div className="relative min-h-dvh w-full overflow-y-auto overflow-x-hidden">
-      {/* Fondo nocturno cálido */}
       <div
         className="fixed inset-0"
         style={{
@@ -60,7 +61,6 @@ export default function RegaloPage() {
       <Snow />
 
       <div className="relative z-10 max-w-2xl mx-auto px-4 py-10 sm:py-14">
-        {/* Volver */}
         <div className="mb-6 anim-fade-up" style={{ animationDelay: "0.05s" }}>
           <Link
             href="/?preview=1"
@@ -71,7 +71,6 @@ export default function RegaloPage() {
           </Link>
         </div>
 
-        {/* Título */}
         <header
           className="text-center mb-6 anim-fade-up"
           style={{ animationDelay: "0.15s" }}
@@ -85,29 +84,31 @@ export default function RegaloPage() {
           </p>
         </header>
 
-        {/* Foto */}
         <div
           className="relative mb-8 anim-scale-in"
           style={{ animationDelay: "0.35s" }}
         >
           <div
-            className="rounded-xl overflow-hidden shadow-2xl"
+            className="rounded-xl overflow-hidden shadow-2xl bg-black/30 min-h-[200px] flex items-center justify-center"
             style={{
               border: "2px solid rgba(251, 191, 36, 0.45)",
               boxShadow:
                 "0 0 40px rgba(251, 191, 36, 0.15), 0 20px 50px rgba(0,0,0,0.45)",
             }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={FAMILIA_RETIRO_SRC}
-              alt="La familia juntos en el Parque del Retiro de Madrid, de noche, con luces de Navidad"
-              className="w-full h-auto block"
-            />
+            {photoSrc ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={photoSrc}
+                alt="La familia juntos en el Parque del Retiro de Madrid, de noche, con luces de Navidad"
+                className="w-full h-auto block"
+              />
+            ) : (
+              <p className="text-amber-100/60 text-sm py-16">Cargando foto…</p>
+            )}
           </div>
         </div>
 
-        {/* Mensaje especial */}
         <article
           className="rounded-2xl p-5 sm:p-7 mb-8 anim-fade-up"
           style={{
@@ -155,7 +156,6 @@ export default function RegaloPage() {
           </p>
         </article>
 
-        {/* Cierre */}
         <div
           className="text-center anim-fade-up"
           style={{ animationDelay: "0.75s" }}
@@ -166,7 +166,6 @@ export default function RegaloPage() {
           <p className="text-amber-200 font-medium">Su familia ❤️</p>
         </div>
 
-        {/* Botón volver grande */}
         <div
           className="mt-10 flex justify-center anim-fade-up"
           style={{ animationDelay: "0.9s" }}
