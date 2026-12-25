@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Carta de Navidad 2026 · Ornella",
-  description: "Una carta de cariño para Ornella Justiniano Olano",
+  title: "StefanoBot · Navidad en familia 2026",
+  description: "Una experiencia navideña familiar con cartas, recuerdos y conversaciones.",
 };
 
 export default function RootLayout({

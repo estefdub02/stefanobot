@@ -121,7 +121,7 @@ function Avatar({
     <img
       src={src}
       alt={name}
-      className={`${sizeClass} rounded-full object-cover flex-shrink-0 ring-2 ring-zinc-800`}
+      className={`holiday-chat__avatar ${sizeClass} rounded-full object-cover flex-shrink-0 ring-2 ring-zinc-800`}
     />
   );
 }
@@ -203,10 +203,10 @@ export default function ChatPage() {
   const showTyping = isLoading && !hasStreamingText;
 
   return (
-    <div className="relative flex flex-col h-dvh w-full bg-[#0b141a] text-zinc-100 overflow-hidden">
+    <div className="holiday-chat relative flex flex-col h-dvh w-full text-zinc-100 overflow-hidden">
       <Snow />
 
-      <header className="relative z-10 bg-[#1f2c34] px-3 py-2.5 flex items-center gap-3 sticky top-0 shadow-md">
+      <header className="holiday-chat__header relative z-10 px-3 py-3 flex items-center gap-3 sticky top-0 shadow-md">
         <Link
           href="/"
           className="p-1.5 -ml-1 rounded-full text-zinc-400 hover:text-zinc-100 hover:bg-zinc-700/50 transition-colors"
@@ -225,16 +225,14 @@ export default function ChatPage() {
         </div>
       </header>
 
-      <div className="relative z-10 bg-[#111b21] border-b border-zinc-800/80 px-2 py-2 flex gap-1.5 overflow-x-auto">
+      <div className="holiday-chat__people relative z-10 border-b px-2 py-2.5 flex gap-2 overflow-x-auto">
         {PERSONAS.map((p) => (
           <button
             key={p.id}
             onClick={() => switchPersona(p.id)}
             disabled={isLoading}
-            className={`flex items-center gap-2 rounded-full pl-1 pr-3 py-1 text-sm transition-all flex-shrink-0 disabled:opacity-50 disabled:cursor-not-allowed ${
-              persona === p.id
-                ? "bg-[#00a884]/20 text-[#00a884] ring-1 ring-[#00a884]/40"
-                : "bg-zinc-800/60 text-zinc-400 hover:bg-zinc-800"
+            className={`holiday-chat__person flex items-center gap-2 rounded-full pl-1 pr-3 py-1.5 text-sm transition-all flex-shrink-0 disabled:opacity-50 disabled:cursor-not-allowed ${
+              persona === p.id ? "holiday-chat__person--active" : "hover:bg-zinc-800"
             }`}
           >
             <img
@@ -247,7 +245,7 @@ export default function ChatPage() {
         ))}
       </div>
 
-      <div className="relative z-10 flex-1 overflow-y-auto px-3 py-4 space-y-1 bg-[#0b141a]">
+      <div className="holiday-chat__thread relative z-10 flex-1 overflow-y-auto px-3 py-5 space-y-1">
         {messages.length === 0 && !isLoading && (
           <div className="flex flex-col items-center justify-center h-full text-center px-6">
             <Avatar src={avatar} name={current.name} size="lg" />
@@ -297,8 +295,8 @@ export default function ChatPage() {
               <div
                 className={`relative max-w-[85%] sm:max-w-[70%] rounded-2xl px-3 py-1.5 text-[14.5px] leading-snug shadow-sm ${
                   isUser
-                    ? "bg-[#005c4b] text-white rounded-br-md"
-                    : "bg-[#1f2c34] text-zinc-100 rounded-bl-md"
+                    ? "holiday-chat__bubble--user text-white rounded-br-md"
+                    : "holiday-chat__bubble--assistant text-zinc-100 rounded-bl-md"
                 }`}
               >
                 <div className="whitespace-pre-wrap pr-14">{m.content}</div>
@@ -343,7 +341,7 @@ export default function ChatPage() {
         <div ref={messagesEndRef} />
       </div>
 
-      <div className="relative z-10 bg-[#1f2c34] px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+      <div className="holiday-chat__composer relative z-10 px-2 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <form
           onSubmit={(event) => {
             setFallbackMessage(null);
@@ -351,10 +349,10 @@ export default function ChatPage() {
           }}
           className="flex items-end gap-2"
         >
-          <div className="flex-1 flex items-center bg-[#2a3942] rounded-full px-4 py-1">
+          <div className="holiday-chat__input flex-1 flex items-center rounded-full px-4 py-1.5">
             <input
               ref={inputRef}
-              className="flex-1 bg-transparent outline-none text-[15px] placeholder:text-zinc-500 py-2"
+              className="flex-1 bg-transparent outline-none text-[15px] placeholder:text-zinc-400/70 py-2.5"
               value={input}
               onChange={handleInputChange}
               placeholder="Mensaje"
@@ -364,7 +362,7 @@ export default function ChatPage() {
           <button
             type="submit"
             disabled={isLoading || !input.trim()}
-            className="w-12 h-12 rounded-full bg-[#00a884] hover:bg-[#06cf9c] disabled:opacity-40 flex items-center justify-center transition-colors flex-shrink-0"
+            className="holiday-chat__send w-12 h-12 rounded-full disabled:opacity-40 flex items-center justify-center transition-all hover:-translate-y-0.5 flex-shrink-0"
           >
             {isLoading ? (
               <Loader2 className="w-5 h-5 animate-spin text-white" />
