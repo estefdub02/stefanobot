@@ -158,9 +158,9 @@ export async function POST(req: Request) {
 
     const system = (PROMPTS[persona] || PROMPTS.stefano) + contextoFecha;
 
-    // Prefer a stronger free model if configured; openrouter/free is a weak router
+    // Prefer a stronger free model if configured
     const modelId =
-      process.env.OPENROUTER_MODEL || "google/gemma-2-9b-it:free";
+      process.env.OPENROUTER_MODEL || "nvidia/nemotron-3.5-lightning:free";
 
     const result = streamText({
       model: openrouter(modelId),
