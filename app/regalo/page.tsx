@@ -2,7 +2,6 @@
 
 import { useMemo, useEffect, useState } from "react";
 import Link from "next/link";
-import { useFamiliaRetiroSrc } from "./useFamiliaRetiroSrc";
 
 function Snow() {
   const flakes = useMemo(
@@ -93,7 +92,7 @@ function useBack(from: From) {
 }
 
 export default function RegaloPage() {
-  const photoSrc = useFamiliaRetiroSrc();
+  const photoSrc = "/regalo/familia_retiro.webp";
   const from = useFrom();
   const back = useBack(from);
   const msg = from ? MESSAGES[from] : MESSAGES.ornella;
@@ -157,6 +156,11 @@ export default function RegaloPage() {
               <img
                 src={photoSrc}
                 alt="La familia juntos en el Parque del Retiro de Madrid, de noche, con luces de Navidad"
+                width={1344}
+                height={1008}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
                 className="w-full h-auto block"
               />
             ) : (
