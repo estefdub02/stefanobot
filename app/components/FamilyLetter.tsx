@@ -152,15 +152,17 @@ export function FamilyLetter({ config }: { config: LetterConfig }) {
   const canOpen = opened || preview;
 
   useEffect(() => {
-    if (opened && phase === "sealed") {
-      setPhase("opening");
-      const t = setTimeout(() => {
-        setPhase("open");
-        setShowConfetti(true);
-      }, 1100);
-      return () => clearTimeout(t);
-    }
-  }, [opened, phase]);
+    if (!opened) return;
+
+    // Keep the opening timer alive after the phase changes to "opening".
+    setPhase("opening");
+    const t = setTimeout(() => {
+      setPhase("open");
+      setShowConfetti(true);
+    }, 1100);
+
+    return () => clearTimeout(t);
+  }, [opened]);
 
   const handleOpen = () => {
     if (!canOpen || phase !== "sealed") return;
