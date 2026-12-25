@@ -145,15 +145,13 @@ export async function POST(req: Request) {
       process.env.OPENROUTER_MODEL?.trim() ||
       "nvidia/nemotron-3.5-lightning:free";
 
-    // OpenRouter intenta estos modelos en orden cuando el anterior falla.
-    // Todos son variantes gratuitas; openrouter/free queda como último respaldo.
+    // OpenRouter admite como máximo 3 modelos en la lista de fallback.
+    // Si el principal no está disponible, prueba Gemma (Google) y Nemotron Ultra.
     const modelChain = [
       primaryModel,
-      "google/gemma-4-31b-it:free",
-      "nvidia/nemotron-3.5-super-vl:free",
+      "google/gemma-4-26b-a4b-it:free",
       "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "openrouter/free",
-    ].filter((model, index, models) => models.indexOf(model) === index);
+    ].filter((model, index, models) => models.indexOf(model) === index).slice(0, 3);
 
     // El SDK OpenAI envía un único campo "model". OpenRouter admite "models"
     // para hacer failover entre modelos sin interrumpir la transmisión.
