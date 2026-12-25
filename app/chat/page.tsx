@@ -141,7 +141,7 @@ export default function ChatPage() {
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+  }, [messages, isLoading]);
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -162,6 +162,11 @@ export default function ChatPage() {
     });
   };
 
+  // Show typing dots only while waiting for the first token of the reply
+  const lastMsg = messages[messages.length - 1];
+  const showTyping =
+    isLoading && !(lastMsg?.role === "assistant" && (lastMsg.content?.length ?? 0) > 0);
+
   return (
     <div className="relative flex flex-col h-dvh w-full bg-[#0b141a] text-zinc-100 overflow-hidden">
       <Snow />
@@ -180,7 +185,7 @@ export default function ChatPage() {
             {current.name}
           </h1>
           <p className="text-[12px] text-emerald-400/90 truncate">
-            {current.status}
+            {isLoading ? "escribiendo…" : current.status}
           </p>
         </div>
       </header>
@@ -207,7 +212,7 @@ export default function ChatPage() {
       </div>
 
       <div className="relative z-10 flex-1 overflow-y-auto px-3 py-4 space-y-1 bg-[#0b141a]">
-        {messages.length === 0 && (
+        {messages.length === 0 && !isLoading && (
           <div className="flex flex-col items-center justify-center h-full text-center px-6">
             <Avatar src={avatar} name={current.name} size="lg" />
             <h2 className="text-lg font-medium mt-4 mb-1">{current.name}</h2>
@@ -248,7 +253,9 @@ export default function ChatPage() {
                     : "bg-[#1f2c34] text-zinc-100 rounded-bl-md"
                 }`}
               >
-                <div className="whitespace-pre-wrap pr-14">{m.content}</div>
+                <div className="whitespace-pre-wrap pr-14">
+                  {m.content || (isLoading && !isUser ? "…" : "")}
+                </div>
                 <span
                   className={`absolute bottom-1 right-2 text-[10px] flex items-center gap-0.5 ${
                     isUser ? "text-emerald-200/70" : "text-zinc-500"
@@ -262,7 +269,7 @@ export default function ChatPage() {
           );
         })}
 
-        {isLoading && (
+        {showTyping && (
           <div className="flex gap-2 justify-start mt-3">
             <Avatar src={avatar} name={current.name} size="sm" />
             <div className="bg-[#1f2c34] rounded-2xl rounded-bl-md px-4 py-3">
