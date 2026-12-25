@@ -234,7 +234,7 @@ export function FamilyLetter({ config }: { config: LetterConfig }) {
                 Para <span className="font-medium text-amber-50">{config.name}</span>
               </p>
               <p className="text-amber-200/60 text-xs mt-1">
-                De parte de los dem\u00e1s · Con todo el cari\u00f1o
+                De parte de los demás · Con todo el cariño
               </p>
             </div>
 
@@ -285,7 +285,7 @@ export function FamilyLetter({ config }: { config: LetterConfig }) {
               >
                 Navidad 2026 · Para {config.name}
                 <br />
-                Con cari\u00f1o de la familia
+                Con cariño de la familia
               </p>
             </article>
 
@@ -337,10 +337,7 @@ export function FamilyLetter({ config }: { config: LetterConfig }) {
           </div>
         ) : (
           <>
-            <div
-              className={`relative z-10 flex flex-col items-center px-4 text-center ${\n                phase === "opening" ? "envelope-opening" : ""
-              }`}
-            >
+            <div className={`relative z-10 flex flex-col items-center px-4 text-center ${phase === "opening" ? "envelope-opening" : ""}`}>
               <div className="mb-3 flex items-center gap-2 text-amber-200/90">
                 <span className="text-3xl">🎄</span>
                 <span className="text-3xl">✨</span>
@@ -353,11 +350,10 @@ export function FamilyLetter({ config }: { config: LetterConfig }) {
                 Para <span className="text-amber-50 font-medium">{config.name}</span>
               </p>
               <p className="text-amber-200/65 text-xs sm:text-sm max-w-sm mb-8">
-                De parte de los dem\u00e1s
+                De parte de los demás
               </p>
               <div
-                className={`relative w-72 h-44 sm:w-80 sm:h-48 rounded-xl envelope-glow transition-transform ${\n                  canOpen && phase === "sealed" ? "cursor-pointer hover:scale-[1.03]" : ""
-                }`}
+                className={`relative w-72 h-44 sm:w-80 sm:h-48 rounded-xl envelope-glow transition-transform ${canOpen && phase === "sealed" ? "cursor-pointer hover:scale-[1.03]" : ""}`}
                 onClick={() => canOpen && phase === "sealed" && handleOpen()}
                 style={{
                   background:
@@ -367,8 +363,7 @@ export function FamilyLetter({ config }: { config: LetterConfig }) {
                 }}
               >
                 <div
-                  className={`absolute inset-x-0 top-0 h-[52%] origin-top ${\n                    phase === "opening" ? "envelope-flap-open" : ""
-                  }`}
+                  className={`absolute inset-x-0 top-0 h-[52%] origin-top ${phase === "opening" ? "envelope-flap-open" : ""}`}
                   style={{
                     background: "linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%)",
                     clipPath: "polygon(0 0, 100% 0, 50% 100%)",
@@ -384,16 +379,16 @@ export function FamilyLetter({ config }: { config: LetterConfig }) {
                     Para {config.shortName}
                   </p>
                   <p className="text-amber-200/70 text-[10px]">
-                    Con cari\u00f1o · Navidad 2026
+                    Con cariño · Navidad 2026
                   </p>
                 </div>
               </div>
               {!canOpen && (
                 <p className="mt-7 text-amber-100/70 text-sm max-w-xs">
-                  La carta est\u00e1 sellada hasta Navidad.
+                  La carta está sellada hasta Navidad.
                   <br />
                   <span className="text-amber-200/50 text-xs">
-                    25 de diciembre de 2026 · 00:00 (Per\u00fa)
+                    25 de diciembre de 2026 · 00:00 (Perú)
                   </span>
                 </p>
               )}
@@ -408,7 +403,7 @@ export function FamilyLetter({ config }: { config: LetterConfig }) {
             </div>
             {!opened && phase === "sealed" && (
               <div className="mt-8 flex items-center gap-2 sm:gap-3">
-                {cell(days, "d\u00edas")}
+                {cell(days, "días")}
                 <span className="text-amber-400/40 text-xl font-light">:</span>
                 {cell(hours, "hrs")}
                 <span className="text-amber-400/40 text-xl font-light">:</span>
