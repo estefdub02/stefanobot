@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-const NUM_PARTS = 6;
+const NUM_PARTS = 7;
 
-/** Carga la foto familiar desde public/regalo/b64_0.txt … b64_5.txt */
+/** Carga la foto familiar desde public/regalo/b64_0.txt … b64_6.txt */
 export function useFamiliaRetiroSrc(): string | null {
   const [src, setSrc] = useState<string | null>(null);
 
@@ -22,7 +22,7 @@ export function useFamiliaRetiroSrc(): string | null {
           )
         );
         if (cancelled) return;
-        setSrc("data:image/jpeg;base64," + parts.map((p) => p.trim()).join(""));
+        setSrc("data:image/avif;base64," + parts.map((p) => p.trim()).join(""));
       } catch {
         if (!cancelled) setSrc(null);
       }
