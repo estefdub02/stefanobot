@@ -162,10 +162,11 @@ export default function ChatPage() {
     });
   };
 
-  // Show typing dots only while waiting for the first token of the reply
+  // Typing indicator only until the first characters of the reply arrive
   const lastMsg = messages[messages.length - 1];
-  const showTyping =
-    isLoading && !(lastMsg?.role === "assistant" && (lastMsg.content?.length ?? 0) > 0);
+  const hasStreamingText =
+    lastMsg?.role === "assistant" && (lastMsg.content?.length ?? 0) > 0;
+  const showTyping = isLoading && !hasStreamingText;
 
   return (
     <div className="relative flex flex-col h-dvh w-full bg-[#0b141a] text-zinc-100 overflow-hidden">
@@ -228,6 +229,18 @@ export default function ChatPage() {
 
         {messages.map((m, i) => {
           const isUser = m.role === "user";
+
+          // Don't render an empty assistant bubble while still loading —
+          // the typing dots row handles that state (one row only).
+          if (!isUser && !(m.content?.length > 0) && isLoading) {
+            return null;
+          }
+
+          // Skip empty assistant messages entirely (no leftover blanks)
+          if (!isUser && !(m.content?.length > 0)) {
+            return null;
+          }
+
           const showAvatar =
             !isUser && (i === 0 || messages[i - 1]?.role === "user");
 
@@ -253,9 +266,7 @@ export default function ChatPage() {
                     : "bg-[#1f2c34] text-zinc-100 rounded-bl-md"
                 }`}
               >
-                <div className="whitespace-pre-wrap pr-14">
-                  {m.content || (isLoading && !isUser ? "…" : "")}
-                </div>
+                <div className="whitespace-pre-wrap pr-14">{m.content}</div>
                 <span
                   className={`absolute bottom-1 right-2 text-[10px] flex items-center gap-0.5 ${
                     isUser ? "text-emerald-200/70" : "text-zinc-500"
