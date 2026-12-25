@@ -146,7 +146,7 @@ function Seal({
         <span className="text-3xl">✨</span>
         <span className="text-3xl">🎄</span>
       </div>
-      <h1 className="text-2xl sm:text-3xl font-semibold text-amber-50 mb-1 tracking-tight">
+      <h1 className="holiday-display text-3xl sm:text-4xl font-semibold text-amber-50 mb-2 tracking-tight">
         Navidad 2026
       </h1>
       <p className="text-amber-100/85 text-sm sm:text-base max-w-md mb-1">
@@ -156,23 +156,18 @@ function Seal({
         De parte de todos · Con mucho cariño
       </p>
       <div
-        className={`relative w-72 h-44 sm:w-80 sm:h-48 rounded-xl envelope-glow transition-transform ${
+        className={`holiday-envelope relative w-72 h-44 sm:w-80 sm:h-48 rounded-2xl envelope-glow transition-transform ${
           canOpen && !opening ? "cursor-pointer hover:scale-[1.03]" : ""
         }`}
         onClick={() => canOpen && !opening && onOpen()}
-        style={{
-          background:
-            "linear-gradient(155deg, #9b1c1c 0%, #7f1d1d 35%, #450a0a 100%)",
-          border: "2px solid #fbbf24",
-          perspective: "800px",
-        }}
+        style={{ perspective: "800px" }}
       >
         <div
           className={`absolute inset-x-0 top-0 h-[52%] origin-top ${
             opening ? "envelope-flap-open" : ""
           }`}
           style={{
-            background: "linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%)",
+            background: "linear-gradient(180deg, #267052 0%, #124331 100%)",
             clipPath: "polygon(0 0, 100% 0, 50% 100%)",
           }}
         />
@@ -221,7 +216,7 @@ function Countdown({
   secs: number;
 }) {
   const cell = (v: number, label: string) => (
-    <div className="flex flex-col items-center rounded-xl bg-black/25 border border-amber-500/20 px-3 py-2 min-w-[3.75rem] backdrop-blur-sm">
+    <div className="holiday-countdown flex flex-col items-center rounded-xl px-3 py-3 min-w-[3.9rem] backdrop-blur-sm">
       <span className="text-2xl sm:text-3xl font-semibold text-amber-50 tabular-nums leading-none">
         {String(v).padStart(2, "0")}
       </span>
@@ -261,10 +256,10 @@ function GiftBox({
   return (
     <Link
       href={href}
-      className={`group relative flex flex-col items-center rounded-2xl border-2 text-center transition-all duration-300 hover:scale-[1.04] hover:brightness-110 anim-gift-pop ${
+      className={`holiday-gift-tile group relative flex flex-col items-center text-center transition-all duration-300 hover:scale-[1.035] hover:brightness-110 anim-gift-pop ${
         featured
-          ? "border-amber-300 bg-gradient-to-b from-amber-400/20 to-red-950/80 px-5 py-6 sm:px-7 sm:py-8 shadow-2xl envelope-glow z-10"
-          : "border-amber-500/40 bg-gradient-to-b from-red-900/50 to-stone-950/80 px-4 py-5 sm:px-5 sm:py-6 shadow-xl"
+          ? "holiday-gift-tile--featured px-6 py-7 sm:px-8 sm:py-9 envelope-glow z-10"
+          : "px-5 py-6 sm:px-6 sm:py-7"
       }`}
       style={{ animationDelay: delay }}
     >
@@ -278,7 +273,7 @@ function GiftBox({
       >
         {name}
       </p>
-      <p className="text-amber-200/70 text-[11px] sm:text-xs mt-1 max-w-[9rem]">
+      <p className="text-amber-100/65 text-[11px] sm:text-xs mt-1 max-w-[9rem] tracking-wide">
         {subtitle}
       </p>
       <span
@@ -299,7 +294,7 @@ function ThreeGifts() {
     <div className="relative z-10 w-full max-w-3xl mx-auto px-4 pb-16">
       <div className="text-center mb-8 anim-fade-up" style={{ animationDelay: "0.05s" }}>
         <div className="text-4xl mb-2">🎄🎁🎄</div>
-        <h1 className="text-2xl sm:text-3xl font-semibold text-amber-50">
+        <h1 className="holiday-display text-3xl sm:text-4xl font-semibold text-amber-50">
           Feliz Navidad 2026
         </h1>
         <p className="text-amber-100/85 text-sm mt-2 max-w-md mx-auto">
@@ -385,27 +380,16 @@ export default function HomePage() {
   }, [showConfetti]);
 
   return (
-    <div className="relative min-h-dvh w-full overflow-y-auto overflow-x-hidden">
-      <div
-        className="fixed inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse at 50% 0%, #991b1b 0%, #7f1d1d 25%, #450a0a 55%, #1c1917 100%)",
-        }}
-      />
-      <div
-        className="fixed inset-0 opacity-30"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 20% 80%, rgba(251,191,36,0.15) 0%, transparent 40%), radial-gradient(circle at 80% 20%, rgba(220,38,38,0.2) 0%, transparent 35%)",
-        }}
-      />
+    <div className="holiday-home relative min-h-dvh w-full overflow-y-auto overflow-x-hidden">
+      <div className="holiday-atmosphere" />
+      <div className="holiday-lightfield" />
       <div className="fixed inset-0 pointer-events-none">
         <Stars />
         <Snow />
       </div>
       {showConfetti && <Confetti />}
-      <div className="relative z-10 flex flex-col items-center justify-center min-h-dvh py-12">
+      <div className="holiday-home__content relative z-10 flex flex-col items-center justify-center min-h-dvh py-12">
+        <div className="holiday-brand-mark mb-9">StefanoBot <span className="opacity-60">·</span> Navidad en familia</div>
         {phase === "gifts" ? (
           <ThreeGifts />
         ) : (
