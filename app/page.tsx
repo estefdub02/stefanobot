@@ -354,15 +354,18 @@ export default function HomePage() {
   const canOpen = opened || preview;
 
   useEffect(() => {
-    if (opened && phase === "sealed") {
-      setPhase("opening");
-      const t = setTimeout(() => {
-        setPhase("gifts");
-        setShowConfetti(true);
-      }, 1100);
-      return () => clearTimeout(t);
-    }
-  }, [opened, phase]);
+    if (!opened) return;
+
+    // Run only when the countdown expires. Do not depend on "phase":
+    // changing to "opening" must not clean up and cancel this timer.
+    setPhase("opening");
+    const t = setTimeout(() => {
+      setPhase("gifts");
+      setShowConfetti(true);
+    }, 1100);
+
+    return () => clearTimeout(t);
+  }, [opened]);
 
   const handleOpen = () => {
     if (!canOpen || phase !== "sealed") return;
