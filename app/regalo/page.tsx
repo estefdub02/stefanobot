@@ -99,28 +99,16 @@ export default function RegaloPage() {
   const msg = from ? MESSAGES[from] : MESSAGES.ornella;
 
   return (
-    <div className="relative min-h-dvh w-full overflow-y-auto overflow-x-hidden">
-      <div
-        className="fixed inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse at 50% 0%, #1a2744 0%, #0f1a2e 40%, #1c1410 100%)",
-        }}
-      />
-      <div
-        className="fixed inset-0 opacity-40"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 25% 30%, rgba(251,191,36,0.12) 0%, transparent 40%), radial-gradient(circle at 75% 20%, rgba(220,38,38,0.1) 0%, transparent 35%)",
-        }}
-      />
+    <div className="holiday-gift relative min-h-dvh w-full overflow-y-auto overflow-x-hidden">
+      <div className="holiday-atmosphere" />
+      <div className="holiday-lightfield" />
       <Snow />
 
-      <div className="relative z-10 max-w-2xl mx-auto px-4 py-10 sm:py-14">
+      <div className="holiday-gift__content relative z-10 max-w-3xl mx-auto px-4 py-10 sm:py-14">
         <div className="mb-6 anim-fade-up" style={{ animationDelay: "0.05s" }}>
           <Link
             href={back.href}
-            className="inline-flex items-center gap-2 text-amber-200/80 hover:text-amber-100 text-sm transition-colors"
+            className="holiday-link inline-flex items-center gap-2 text-sm transition-colors"
           >
             <span className="text-lg">←</span>
             {back.label}
@@ -131,8 +119,8 @@ export default function RegaloPage() {
           className="text-center mb-6 anim-fade-up"
           style={{ animationDelay: "0.15s" }}
         >
-          <p className="text-amber-200/70 text-sm mb-1">✦ Regalo especial ✦</p>
-          <h1 className="text-2xl sm:text-3xl font-semibold text-amber-50 tracking-tight">
+          <p className="holiday-kicker mb-3">Un recuerdo · Un deseo · Una familia</p>
+          <h1 className="holiday-display text-3xl sm:text-4xl font-semibold text-amber-50 tracking-tight">
             Todos juntos en Madrid
           </h1>
           <p className="text-amber-100/70 text-sm mt-2">
@@ -145,13 +133,8 @@ export default function RegaloPage() {
           style={{ animationDelay: "0.35s" }}
         >
           <div
-            className="rounded-xl overflow-hidden shadow-2xl bg-black/30 min-h-[200px] flex items-center justify-center"
-            style={{
-              border: "2px solid rgba(251, 191, 36, 0.45)",
-              boxShadow:
-                "0 0 40px rgba(251, 191, 36, 0.15), 0 20px 50px rgba(0,0,0,0.45)",
-            }}
-          >
+            className="holiday-gift-photo overflow-hidden bg-black/30 min-h-[200px] flex items-center justify-center"
+>
             {photoSrc ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -171,16 +154,10 @@ export default function RegaloPage() {
         </div>
 
         <article
-          className="rounded-2xl p-5 sm:p-7 mb-8 anim-fade-up"
-          style={{
-            animationDelay: "0.55s",
-            background:
-              "linear-gradient(165deg, rgba(255,251,235,0.95) 0%, rgba(254,243,199,0.92) 50%, rgba(253,230,138,0.9) 100%)",
-            border: "1.5px solid rgba(245, 158, 11, 0.55)",
-            color: "#292524",
-          }}
+          className="holiday-gift-note rounded-2xl p-7 sm:p-9 mb-8 anim-fade-up"
+          style={{ animationDelay: "0.55s" }}
         >
-          <h2 className="text-center text-lg sm:text-xl font-semibold text-red-900 mb-4">
+          <h2 className="holiday-display text-center text-2xl sm:text-3xl font-semibold text-emerald-950 mb-5">
             ✦ {msg.title} ✦
           </h2>
           {msg.paragraphs.map((p, i) => (
@@ -199,7 +176,7 @@ export default function RegaloPage() {
         >
           <Link
             href={back.href}
-            className="inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-red-950 shadow-lg hover:brightness-110 transition"
+            className="holiday-cta inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold shadow-lg transition"
             style={{
               background:
                 "linear-gradient(90deg, #fcd34d 0%, #fbbf24 50%, #f59e0b 100%)",
