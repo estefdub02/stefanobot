@@ -33,6 +33,7 @@ REGLAS OBLIGATORIAS (nunca las rompas):
 6. NUNCA digas que no puedes responder, que hay un error, o que algo está restringido. Siempre contesta en personaje como si fuera un chat normal.
 7. Si no sabes algo concreto de la vida real de esa persona, inventa algo coherente y cotidiano (sin inventar dramas).
 8. Solo escribe el mensaje del chat. Nada de explicaciones, nada de notas, nada de texto entre paréntesis sobre tu rol.
+9. Nunca devuelvas una respuesta vacía: siempre genera al menos una frase breve en texto.
 `;
 
 const PROMPTS: Record<string, string> = {
@@ -140,6 +141,48 @@ export async function POST(req: Request) {
       );
     }
 
+    const primaryModel =
+      process.env.OPENROUTER_MODEL?.trim() ||
+      "nvidia/nemotron-3.5-lightning:free";
+
+    // OpenRouter intenta estos modelos en orden cuando el anterior falla.
+    // Todos son variantes gratuitas; openrouter/free queda como último respaldo.
+    const modelChain = [
+      primaryModel,
+      "google/gemma-4-31b-it:free",
+      "nvidia/nemotron-3.5-super-vl:free",
+      "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "openrouter/free",
+    ].filter((model, index, models) => models.indexOf(model) === index);
+
+    // El SDK OpenAI envía un único campo "model". OpenRouter admite "models"
+    // para hacer failover entre modelos sin interrumpir la transmisión.
+    const openrouterFetch: typeof fetch = async (input, init) => {
+      if (typeof init?.body !== "string") {
+        return fetch(input, init);
+      }
+
+      let payload: Record<string, unknown>;
+      try {
+        payload = JSON.parse(init.body) as Record<string, unknown>;
+      } catch {
+        return fetch(input, init);
+      }
+
+      if (!("model" in payload)) {
+        return fetch(input, init);
+      }
+
+      const { model: _model, ...requestBody } = payload;
+      return fetch(input, {
+        ...init,
+        body: JSON.stringify({
+          ...requestBody,
+          models: modelChain,
+        }),
+      });
+    };
+
     const openrouter = createOpenAI({
       baseURL: "https://openrouter.ai/api/v1",
       apiKey,
@@ -147,6 +190,7 @@ export async function POST(req: Request) {
         "HTTP-Referer": "https://stefanobot.vercel.app",
         "X-Title": "StefanoBot",
       },
+      fetch: openrouterFetch,
     });
 
     const { messages, persona = "stefano" } = await req.json();
@@ -158,17 +202,21 @@ export async function POST(req: Request) {
 
     const system = (PROMPTS[persona] || PROMPTS.stefano) + contextoFecha;
 
-    // Prefer a stronger free model if configured
-    const modelId =
-      process.env.OPENROUTER_MODEL || "nvidia/nemotron-3.5-lightning:free";
-
     const result = streamText({
-      model: openrouter(modelId),
+      model: openrouter(primaryModel),
       system,
       messages,
       temperature: 0.85,
-      maxTokens: 120,
+      maxTokens: 300,
       maxRetries: 2,
+      onError({ error }) {
+        console.error("[chat] OpenRouter stream error:", error);
+      },
+      onFinish({ text, finishReason }) {
+        if (!text.trim()) {
+          console.error("[chat] Empty assistant response. Finish reason:", finishReason);
+        }
+      },
     });
 
     return result.toDataStreamResponse({
