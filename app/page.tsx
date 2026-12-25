@@ -3,31 +3,27 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
-/** Navidad 2026 a las 00:00 hora de Lima */
-const NAVIDAD_MS = Date.UTC(2026, 11, 25, 5, 0, 0); // 00:00 Perú (UTC-5)
+const NAVIDAD_MS = Date.UTC(2026, 11, 25, 5, 0, 0);
 
-type Phase = "sealed" | "opening" | "open";
+type Phase = "sealed" | "opening" | "gifts";
 
 function useCountdown(targetMs: number) {
   const [now, setNow] = useState(() => Date.now());
-
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
   }, []);
-
   const remaining = Math.max(0, targetMs - now);
   const opened = remaining <= 0;
-
   const parts = useMemo(() => {
     const totalSec = Math.floor(remaining / 1000);
-    const days = Math.floor(totalSec / 86400);
-    const hours = Math.floor((totalSec % 86400) / 3600);
-    const mins = Math.floor((totalSec % 3600) / 60);
-    const secs = totalSec % 60;
-    return { days, hours, mins, secs };
+    return {
+      days: Math.floor(totalSec / 86400),
+      hours: Math.floor((totalSec % 86400) / 3600),
+      mins: Math.floor((totalSec % 3600) / 60),
+      secs: totalSec % 60,
+    };
   }, [remaining]);
-
   return { opened, ...parts };
 }
 
@@ -44,7 +40,6 @@ function Snow() {
       })),
     []
   );
-
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
       {flakes.map((f) => (
@@ -77,7 +72,6 @@ function Stars() {
       })),
     []
   );
-
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
       {stars.map((s) => (
@@ -111,7 +105,6 @@ function Confetti() {
       height: 8 + (i % 5),
     }));
   }, []);
-
   return (
     <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
       {pieces.map((p) => (
@@ -153,18 +146,15 @@ function Seal({
         <span className="text-3xl">✨</span>
         <span className="text-3xl">🎄</span>
       </div>
-
       <h1 className="text-2xl sm:text-3xl font-semibold text-amber-50 mb-1 tracking-tight">
-        Carta de Navidad 2026
+        Navidad 2026
       </h1>
       <p className="text-amber-100/85 text-sm sm:text-base max-w-md mb-1">
-        Para{" "}
-        <span className="text-amber-50 font-medium">Ornella Justiniano Olano</span>
+        Tres regalos especiales para la familia
       </p>
       <p className="text-amber-200/65 text-xs sm:text-sm max-w-sm mb-8">
-        De parte de su hijo Estefano y toda la familia
+        De parte de todos · Con mucho cariño
       </p>
-
       <div
         className={`relative w-72 h-44 sm:w-80 sm:h-48 rounded-xl envelope-glow transition-transform ${
           canOpen && !opening ? "cursor-pointer hover:scale-[1.03]" : ""
@@ -188,20 +178,19 @@ function Seal({
         />
         <div className="absolute inset-0 flex items-center justify-center pt-4">
           <div className="w-16 h-16 rounded-full bg-gradient-to-br from-amber-300 to-amber-500 flex items-center justify-center shadow-xl border-2 border-amber-100">
-            <span className="text-3xl">🎄</span>
+            <span className="text-3xl">🎁</span>
           </div>
         </div>
         <div className="absolute bottom-3 inset-x-0 text-center">
           <p className="text-amber-50 text-xs font-medium tracking-wide">
-            Para Ornella
+            Para la familia
           </p>
           <p className="text-amber-200/70 text-[10px]">Con cariño · Navidad 2026</p>
         </div>
       </div>
-
       {!canOpen && (
         <p className="mt-7 text-amber-100/70 text-sm max-w-xs">
-          La carta está sellada hasta Navidad.
+          Los regalos se abren en Navidad.
           <br />
           <span className="text-amber-200/50 text-xs">
             25 de diciembre de 2026 · 00:00 (Perú)
@@ -213,7 +202,7 @@ function Seal({
           onClick={onOpen}
           className="mt-7 px-8 py-3 rounded-full bg-gradient-to-r from-amber-300 to-amber-400 text-red-950 font-semibold text-sm hover:from-amber-200 hover:to-amber-300 transition-colors shadow-lg shadow-amber-900/40"
         >
-          Abrir carta ✨
+          Abrir regalos ✨
         </button>
       )}
     </div>
@@ -241,7 +230,6 @@ function Countdown({
       </span>
     </div>
   );
-
   return (
     <div className="mt-8 flex items-center gap-2 sm:gap-3">
       {cell(days, "días")}
@@ -255,127 +243,102 @@ function Countdown({
   );
 }
 
-function OpenedLetter() {
+function GiftBox({
+  href,
+  name,
+  subtitle,
+  emoji,
+  featured,
+  delay,
+}: {
+  href: string;
+  name: string;
+  subtitle: string;
+  emoji: string;
+  featured?: boolean;
+  delay: string;
+}) {
   return (
-    <div className="relative z-10 w-full max-w-lg mx-auto px-4 pb-16">
-      <div className="text-center mb-6 anim-fade-up" style={{ animationDelay: "0.05s" }}>
+    <Link
+      href={href}
+      className={`group relative flex flex-col items-center rounded-2xl border-2 text-center transition-all duration-300 hover:scale-[1.04] hover:brightness-110 anim-gift-pop ${
+        featured
+          ? "border-amber-300 bg-gradient-to-b from-amber-400/20 to-red-950/80 px-5 py-6 sm:px-7 sm:py-8 shadow-2xl envelope-glow z-10"
+          : "border-amber-500/40 bg-gradient-to-b from-red-900/50 to-stone-950/80 px-4 py-5 sm:px-5 sm:py-6 shadow-xl"
+      }`}
+      style={{ animationDelay: delay }}
+    >
+      <span className={`mb-2 ${featured ? "text-5xl sm:text-6xl" : "text-4xl sm:text-5xl"}`}>
+        {emoji}
+      </span>
+      <p
+        className={`font-semibold text-amber-50 ${
+          featured ? "text-base sm:text-lg" : "text-sm sm:text-base"
+        }`}
+      >
+        {name}
+      </p>
+      <p className="text-amber-200/70 text-[11px] sm:text-xs mt-1 max-w-[9rem]">
+        {subtitle}
+      </p>
+      <span
+        className={`mt-3 inline-flex items-center rounded-full px-3 py-1 text-[11px] font-medium ${
+          featured
+            ? "bg-amber-300 text-red-950"
+            : "bg-amber-500/20 text-amber-100 border border-amber-400/30"
+        }`}
+      >
+        Abrir regalo →
+      </span>
+    </Link>
+  );
+}
+
+function ThreeGifts() {
+  return (
+    <div className="relative z-10 w-full max-w-3xl mx-auto px-4 pb-16">
+      <div className="text-center mb-8 anim-fade-up" style={{ animationDelay: "0.05s" }}>
         <div className="text-4xl mb-2">🎄🎁🎄</div>
         <h1 className="text-2xl sm:text-3xl font-semibold text-amber-50">
           Feliz Navidad 2026
         </h1>
-        <p className="text-amber-100/90 text-sm mt-2">
-          Para{" "}
-          <span className="font-medium text-amber-50">
-            Ornella Justiniano Olano
-          </span>
-        </p>
-        <p className="text-amber-200/60 text-xs mt-1">
-          Con todo el cariño de su familia
+        <p className="text-amber-100/85 text-sm mt-2 max-w-md mx-auto">
+          Elige un regalo. Cada caja es una carta especial escrita por el resto de
+          la familia.
         </p>
       </div>
 
-      <article
-        className="rounded-2xl p-6 sm:p-8 shadow-2xl text-stone-800 leading-relaxed relative overflow-hidden anim-scale-in"
-        style={{
-          background:
-            "linear-gradient(165deg, #fffbeb 0%, #fef3c7 40%, #fde68a 100%)",
-          border: "2px solid #f59e0b",
-          animationDelay: "0.25s",
-        }}
-      >
-        <div className="absolute top-3 right-4 text-xl opacity-40">❄️</div>
-        <div className="absolute top-3 left-4 text-xl opacity-40">❄️</div>
-
-        <p className="text-base sm:text-[17px] mb-4 font-medium anim-fade-up" style={{ animationDelay: "0.4s" }}>
-          Ma Ornella,
-        </p>
-
-        <p className="mb-4 anim-fade-up" style={{ animationDelay: "0.55s" }}>
-          En esta Navidad 2026 quiero decirte, como tu hijo Estefano y como quien
-          preparó este regalo para ti, gracias por estar, por cuidar, por el día a
-          día, por Axel y Kiara, por aguantar el calor y los apuros… y por
-          querernos como solo tú sabes.
-        </p>
-
-        <p className="mb-4 anim-fade-up" style={{ animationDelay: "0.7s" }}>
-          Aunque no todos estemos en el mismo lugar, el cariño sí llega. Desde la
-          casa, desde España, desde la abuela cuando viene de visita, y desde los
-          perritos que también son de la familia: todos pensamos en ti.
-        </p>
-
-        <p className="mb-6 anim-fade-up" style={{ animationDelay: "0.85s" }}>
-          Que esta Navidad te regale paz, buena mesa, risas y la certeza de que te
-          queremos mucho. Felices fiestas, ma. ❤️
-        </p>
-
-        <div
-          className="space-y-3 text-sm sm:text-[15px] border-t border-amber-400/50 pt-4 anim-fade-up"
-          style={{ animationDelay: "1s" }}
-        >
-          <p>
-            <span className="font-semibold text-emerald-800">
-              Estefano (Estefi)
-            </span>
-            <span className="text-stone-600">
-              {" "}— Ya ma, feliz navidad. Te quiero. Y gracias por todo.
-            </span>
-          </p>
-          <p>
-            <span className="font-semibold text-rose-700">Danita (Solange)</span>
-            <span className="text-stone-600">
-              {" "}— ¡Feliz Navidad ma! Un abrazo enorme desde España.
-            </span>
-          </p>
-          <p>
-            <span className="font-semibold text-amber-800">Abuela Susana</span>
-            <span className="text-stone-600">
-              {" "}— Feliz Navidad, Orne. Cuídate mucho.
-            </span>
-          </p>
-          <p>
-            <span className="font-semibold text-blue-800">Axel</span>
-            <span className="text-stone-600">
-              {" "}— Guau ma 💕 Feliz Navidad. ¿Después hay paseo?
-            </span>
-          </p>
-          <p>
-            <span className="font-semibold text-pink-700">Kiara</span>
-            <span className="text-stone-600">
-              {" "}— Feliz Navidad ma… ¿me rascan un ratito?
-            </span>
-          </p>
-        </div>
-
-        <p
-          className="mt-6 text-center text-stone-500 text-xs anim-fade-up"
-          style={{ animationDelay: "1.15s" }}
-        >
-          Navidad 2026 · Para Ornella Justiniano Olano
-          <br />
-          Con cariño de Estefano y toda la familia
-        </p>
-      </article>
-
-      {/* El regalo: entrar al chat */}
-      <div
-        className="mt-8 rounded-2xl border-2 border-amber-400/50 bg-gradient-to-br from-red-950/90 to-stone-900/90 p-5 sm:p-6 text-center shadow-2xl envelope-glow anim-gift-pop"
-        style={{ animationDelay: "1.35s" }}
-      >
-        <p className="text-amber-100/90 text-sm mb-1">🎁 Tu regalo</p>
-        <h2 className="text-lg sm:text-xl font-semibold text-amber-50 mb-2">
-          Un chat con la familia
-        </h2>
-        <p className="text-amber-200/70 text-xs sm:text-sm mb-5 max-w-sm mx-auto">
-          Puedes hablar con Estefi, Danita, la Abuela, Axel y Kiara. Un espacio
-          hecho para ti, ma.
-        </p>
-        <Link
-          href="/chat"
-          className="inline-flex items-center justify-center gap-2 rounded-full btn-shimmer px-8 py-3.5 text-red-950 font-semibold text-sm sm:text-base shadow-lg hover:brightness-110 transition"
-        >
-          Entrar al chat 💬
-        </Link>
+      <div className="flex flex-col sm:flex-row items-center sm:items-end justify-center gap-4 sm:gap-5">
+        <GiftBox
+          href="/solange?preview=1"
+          name="Danita"
+          subtitle="Solange · Desde España"
+          emoji="🎁"
+          delay="0.25s"
+        />
+        <GiftBox
+          href="/ornella?preview=1"
+          name="Ornella"
+          subtitle="Ma · El regalo principal"
+          emoji="🎀"
+          featured
+          delay="0.15s"
+        />
+        <GiftBox
+          href="/susana?preview=1"
+          name="Susana"
+          subtitle="Abuela · Con cariño"
+          emoji="🎁"
+          delay="0.35s"
+        />
       </div>
+
+      <p
+        className="mt-10 text-center text-amber-200/50 text-xs anim-fade-up"
+        style={{ animationDelay: "0.55s" }}
+      >
+        Navidad 2026 · Tres cartas · Un solo corazón de familia
+      </p>
     </div>
   );
 }
@@ -388,18 +351,18 @@ export default function HomePage() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("preview") === "1") setPreview(true);
+    if (new URLSearchParams(window.location.search).get("preview") === "1") {
+      setPreview(true);
+    }
   }, []);
 
   const canOpen = opened || preview;
 
-  // Si ya es Navidad al cargar, animar apertura automática
   useEffect(() => {
     if (opened && phase === "sealed") {
       setPhase("opening");
       const t = setTimeout(() => {
-        setPhase("open");
+        setPhase("gifts");
         setShowConfetti(true);
       }, 1100);
       return () => clearTimeout(t);
@@ -410,7 +373,7 @@ export default function HomePage() {
     if (!canOpen || phase !== "sealed") return;
     setPhase("opening");
     setTimeout(() => {
-      setPhase("open");
+      setPhase("gifts");
       setShowConfetti(true);
     }, 1100);
   };
@@ -441,19 +404,13 @@ export default function HomePage() {
         <Stars />
         <Snow />
       </div>
-
       {showConfetti && <Confetti />}
-
       <div className="relative z-10 flex flex-col items-center justify-center min-h-dvh py-12">
-        {phase === "open" ? (
-          <OpenedLetter />
+        {phase === "gifts" ? (
+          <ThreeGifts />
         ) : (
           <>
-            <Seal
-              onOpen={handleOpen}
-              canOpen={canOpen}
-              opening={phase === "opening"}
-            />
+            <Seal onOpen={handleOpen} canOpen={canOpen} opening={phase === "opening"} />
             {!opened && phase === "sealed" && (
               <Countdown days={days} hours={hours} mins={mins} secs={secs} />
             )}
