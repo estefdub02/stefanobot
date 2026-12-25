@@ -64,6 +64,14 @@ const PERSONAS: {
   },
 ];
 
+const FALLBACK_REPLIES: Record<Persona, string> = {
+  stefano: "Ma, se me cortó el mensaje 😅. ¿Me escribes de nuevo?",
+  solange: "Ma, se me fue el mensaje 😅. Mándamelo otra vez.",
+  susana: "Orne, no te entendí bien. Escríbeme de nuevo, hijita.",
+  axel: "Guau ma, se me escapó el mensaje. ¿Me dices otra vez? 🐾",
+  kiara: "Ma, se me quedó el mensaje a medias. ¿Me hablas otra vez? 🐾",
+};
+
 function Snow() {
   const flakes = useMemo(
     () =>
@@ -129,7 +137,6 @@ export default function ChatPage() {
     handleInputChange,
     handleSubmit,
     isLoading,
-    error,
     setMessages,
   } = useChat({
     api: "/api/chat",
@@ -138,6 +145,8 @@ export default function ChatPage() {
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const pendingResponseRef = useRef(false);
+  const [fallbackMessage, setFallbackMessage] = useState<string | null>(null);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -147,9 +156,34 @@ export default function ChatPage() {
     inputRef.current?.focus();
   }, [persona]);
 
+  // If a request ends without visible assistant text, show a character-specific
+  // recovery message instead of leaving the conversation with a blank reply.
+  useEffect(() => {
+    if (isLoading) {
+      pendingResponseRef.current = true;
+      setFallbackMessage(null);
+      return;
+    }
+
+    const lastMessage = messages[messages.length - 1];
+    const hasAssistantText =
+      lastMessage?.role === "assistant" && Boolean(lastMessage.content?.trim());
+
+    if (pendingResponseRef.current) {
+      pendingResponseRef.current = false;
+      setFallbackMessage(hasAssistantText ? null : FALLBACK_REPLIES[persona]);
+      return;
+    }
+
+    if (hasAssistantText) {
+      setFallbackMessage(null);
+    }
+  }, [isLoading, messages, persona]);
+
   const switchPersona = (id: Persona) => {
-    if (id === persona) return;
+    if (id === persona || isLoading) return;
     setPersona(id);
+    setFallbackMessage(null);
     setMessages([]);
   };
 
@@ -196,7 +230,8 @@ export default function ChatPage() {
           <button
             key={p.id}
             onClick={() => switchPersona(p.id)}
-            className={`flex items-center gap-2 rounded-full pl-1 pr-3 py-1 text-sm transition-all flex-shrink-0 ${
+            disabled={isLoading}
+            className={`flex items-center gap-2 rounded-full pl-1 pr-3 py-1 text-sm transition-all flex-shrink-0 disabled:opacity-50 disabled:cursor-not-allowed ${
               persona === p.id
                 ? "bg-[#00a884]/20 text-[#00a884] ring-1 ring-[#00a884]/40"
                 : "bg-zinc-800/60 text-zinc-400 hover:bg-zinc-800"
@@ -293,10 +328,15 @@ export default function ChatPage() {
           </div>
         )}
 
-        {error && (
-          <div className="text-center text-sm text-red-400 bg-red-950/40 border border-red-900/50 rounded-xl px-4 py-3 mx-2 mt-4">
-            <p className="font-medium mb-1">Error</p>
-            <p className="text-xs text-red-300/90 break-words">{error.message}</p>
+        {fallbackMessage && (
+          <div className="flex gap-2 justify-start mt-3" role="status" aria-live="polite">
+            <Avatar src={avatar} name={current.name} size="sm" />
+            <div className="relative max-w-[85%] sm:max-w-[70%] rounded-2xl rounded-bl-md px-3 py-1.5 text-[14.5px] leading-snug shadow-sm bg-[#1f2c34] text-zinc-100">
+              <div className="whitespace-pre-wrap pr-14">{fallbackMessage}</div>
+              <span className="absolute bottom-1 right-2 text-[10px] text-zinc-500">
+                {formatTime()}
+              </span>
+            </div>
           </div>
         )}
 
@@ -304,7 +344,13 @@ export default function ChatPage() {
       </div>
 
       <div className="relative z-10 bg-[#1f2c34] px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
-        <form onSubmit={handleSubmit} className="flex items-end gap-2">
+        <form
+          onSubmit={(event) => {
+            setFallbackMessage(null);
+            handleSubmit(event);
+          }}
+          className="flex items-end gap-2"
+        >
           <div className="flex-1 flex items-center bg-[#2a3942] rounded-full px-4 py-1">
             <input
               ref={inputRef}
