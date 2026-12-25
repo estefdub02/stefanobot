@@ -12,8 +12,9 @@ export type LetterConfig = {
   greeting: string;
   paragraphs: string[];
   signatures: { name: string; color: string; text: string }[];
-  fromParam: string;
   giftHref: string;
+  showChat?: boolean;
+  backHref?: string;
 };
 
 function useCountdown(targetMs: number) {
@@ -187,6 +188,8 @@ export function FamilyLetter({ config }: { config: LetterConfig }) {
     </div>
   );
 
+  const backHref = config.backHref || "/?preview=1";
+
   return (
     <div className="relative min-h-dvh w-full overflow-y-auto overflow-x-hidden">
       <div
@@ -212,6 +215,16 @@ export function FamilyLetter({ config }: { config: LetterConfig }) {
       <div className="relative z-10 flex flex-col items-center justify-center min-h-dvh py-12">
         {phase === "open" ? (
           <div className="relative z-10 w-full max-w-lg mx-auto px-4 pb-16">
+            <div className="mb-4 anim-fade-up" style={{ animationDelay: "0.02s" }}>
+              <Link
+                href={backHref}
+                className="inline-flex items-center gap-2 text-amber-200/80 hover:text-amber-100 text-sm transition-colors"
+              >
+                <span className="text-lg">←</span>
+                Volver a los regalos
+              </Link>
+            </div>
+
             <div className="text-center mb-6 anim-fade-up" style={{ animationDelay: "0.05s" }}>
               <div className="text-4xl mb-2">🎄🎁🎄</div>
               <h1 className="text-2xl sm:text-3xl font-semibold text-amber-50">
@@ -221,7 +234,7 @@ export function FamilyLetter({ config }: { config: LetterConfig }) {
                 Para <span className="font-medium text-amber-50">{config.name}</span>
               </p>
               <p className="text-amber-200/60 text-xs mt-1">
-                Con todo el cariño de la familia
+                De parte de los dem\u00e1s · Con todo el cari\u00f1o
               </p>
             </div>
 
@@ -237,7 +250,10 @@ export function FamilyLetter({ config }: { config: LetterConfig }) {
               <div className="absolute top-3 right-4 text-xl opacity-40">❄️</div>
               <div className="absolute top-3 left-4 text-xl opacity-40">❄️</div>
 
-              <p className="text-base sm:text-[17px] mb-4 font-medium anim-fade-up" style={{ animationDelay: "0.4s" }}>
+              <p
+                className="text-base sm:text-[17px] mb-4 font-medium anim-fade-up"
+                style={{ animationDelay: "0.4s" }}
+              >
                 {config.greeting}
               </p>
 
@@ -269,35 +285,60 @@ export function FamilyLetter({ config }: { config: LetterConfig }) {
               >
                 Navidad 2026 · Para {config.name}
                 <br />
-                Con cariño de toda la familia
+                Con cari\u00f1o de la familia
               </p>
             </article>
 
             <div
-              className="mt-8 rounded-2xl border-2 border-amber-400/50 bg-gradient-to-br from-red-950/90 to-stone-900/90 p-5 sm:p-6 text-center shadow-2xl envelope-glow anim-gift-pop"
-              style={{ animationDelay: "1.35s" }}
+              className="mt-6 rounded-2xl border-2 border-amber-400/50 bg-gradient-to-br from-red-950/90 to-stone-900/90 p-5 sm:p-6 text-center shadow-2xl envelope-glow anim-gift-pop"
+              style={{ animationDelay: "1.3s" }}
             >
-              <p className="text-amber-100/90 text-sm mb-1">🎁 Tu regalo</p>
+              <p className="text-amber-100/90 text-sm mb-1">🎁 Regalo extra</p>
               <h2 className="text-lg sm:text-xl font-semibold text-amber-50 mb-2">
                 Todos juntos en Madrid
               </h2>
               <p className="text-amber-200/70 text-xs sm:text-sm mb-5 max-w-sm mx-auto">
-                Una foto especial de la familia en el Parque del Retiro, de noche,
-                con luces de Navidad. Un deseo de reunirnos pronto.
+                Una foto especial de la familia en el Parque del Retiro, con un
+                mensaje pensado para ti.
               </p>
               <Link
                 href={config.giftHref}
                 className="inline-flex items-center justify-center gap-2 rounded-full btn-shimmer px-8 py-3.5 text-red-950 font-semibold text-sm sm:text-base shadow-lg hover:brightness-110 transition"
               >
-                Abrir el regalo ✨
+                Ver la foto ✨
               </Link>
             </div>
+
+            {config.showChat && (
+              <div
+                className="mt-5 rounded-2xl border-2 border-emerald-400/40 bg-gradient-to-br from-emerald-950/90 to-stone-900/90 p-5 sm:p-6 text-center shadow-2xl anim-gift-pop"
+                style={{ animationDelay: "1.5s" }}
+              >
+                <p className="text-emerald-100/90 text-sm mb-1">💬 Regalo especial</p>
+                <h2 className="text-lg sm:text-xl font-semibold text-emerald-50 mb-2">
+                  Un chat con la familia
+                </h2>
+                <p className="text-emerald-200/70 text-xs sm:text-sm mb-5 max-w-sm mx-auto">
+                  Puedes hablar con Estefi, Danita, la Abuela, Axel y Kiara. Un
+                  espacio hecho para ti, ma.
+                </p>
+                <Link
+                  href="/chat"
+                  className="inline-flex items-center justify-center gap-2 rounded-full px-8 py-3.5 text-emerald-950 font-semibold text-sm sm:text-base shadow-lg hover:brightness-110 transition"
+                  style={{
+                    background:
+                      "linear-gradient(90deg, #6ee7b7 0%, #34d399 50%, #10b981 100%)",
+                  }}
+                >
+                  Entrar al chat 💬
+                </Link>
+              </div>
+            )}
           </div>
         ) : (
           <>
             <div
-              className={`relative z-10 flex flex-col items-center px-4 text-center ${
-                phase === "opening" ? "envelope-opening" : ""
+              className={`relative z-10 flex flex-col items-center px-4 text-center ${\n                phase === "opening" ? "envelope-opening" : ""
               }`}
             >
               <div className="mb-3 flex items-center gap-2 text-amber-200/90">
@@ -312,11 +353,10 @@ export function FamilyLetter({ config }: { config: LetterConfig }) {
                 Para <span className="text-amber-50 font-medium">{config.name}</span>
               </p>
               <p className="text-amber-200/65 text-xs sm:text-sm max-w-sm mb-8">
-                De parte de toda la familia
+                De parte de los dem\u00e1s
               </p>
               <div
-                className={`relative w-72 h-44 sm:w-80 sm:h-48 rounded-xl envelope-glow transition-transform ${
-                  canOpen && phase === "sealed" ? "cursor-pointer hover:scale-[1.03]" : ""
+                className={`relative w-72 h-44 sm:w-80 sm:h-48 rounded-xl envelope-glow transition-transform ${\n                  canOpen && phase === "sealed" ? "cursor-pointer hover:scale-[1.03]" : ""
                 }`}
                 onClick={() => canOpen && phase === "sealed" && handleOpen()}
                 style={{
@@ -327,8 +367,7 @@ export function FamilyLetter({ config }: { config: LetterConfig }) {
                 }}
               >
                 <div
-                  className={`absolute inset-x-0 top-0 h-[52%] origin-top ${
-                    phase === "opening" ? "envelope-flap-open" : ""
+                  className={`absolute inset-x-0 top-0 h-[52%] origin-top ${\n                    phase === "opening" ? "envelope-flap-open" : ""
                   }`}
                   style={{
                     background: "linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%)",
@@ -345,16 +384,16 @@ export function FamilyLetter({ config }: { config: LetterConfig }) {
                     Para {config.shortName}
                   </p>
                   <p className="text-amber-200/70 text-[10px]">
-                    Con cariño · Navidad 2026
+                    Con cari\u00f1o · Navidad 2026
                   </p>
                 </div>
               </div>
               {!canOpen && (
                 <p className="mt-7 text-amber-100/70 text-sm max-w-xs">
-                  La carta está sellada hasta Navidad.
+                  La carta est\u00e1 sellada hasta Navidad.
                   <br />
                   <span className="text-amber-200/50 text-xs">
-                    25 de diciembre de 2026 · 00:00 (Perú)
+                    25 de diciembre de 2026 · 00:00 (Per\u00fa)
                   </span>
                 </p>
               )}
@@ -369,7 +408,7 @@ export function FamilyLetter({ config }: { config: LetterConfig }) {
             </div>
             {!opened && phase === "sealed" && (
               <div className="mt-8 flex items-center gap-2 sm:gap-3">
-                {cell(days, "días")}
+                {cell(days, "d\u00edas")}
                 <span className="text-amber-400/40 text-xl font-light">:</span>
                 {cell(hours, "hrs")}
                 <span className="text-amber-400/40 text-xl font-light">:</span>
